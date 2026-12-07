@@ -1,0 +1,728 @@
+{
+  "site": {
+    "name": "DevOps & Automation Micro-Tools",
+    "short_name": "DevAutoTools",
+    "tagline": "24 browser-only calculators, verifiers, and SQL/RouterOS generators for Webhooks, Supabase RLS, MCP/RAG pipelines, and MikroTik NetOps.",
+    "base_url": "https://pabloian92.github.io/dev-automation-tools-hub",
+    "repo_url": "https://github.com/PabloIan92/dev-automation-tools-hub",
+    "author": "PabloIan92",
+    "lastmod": "2026-12-07"
+  },
+  "clusters": [
+    {
+      "id": "webhooks",
+      "name": "Webhooks & n8n Reliability",
+      "short_label": "Webhooks & n8n",
+      "accent": "#f0a500",
+      "description": "Verify Stripe, Shopify, and GitHub HMAC signatures locally via Web Crypto API, size Dead-Letter Queues, and calculate n8n retry backoff survival windows.",
+      "cta_headline": "Stop silently losing revenue to failed webhooks",
+      "cta_copy": "Deploy production Dead-Letter Queue protection for n8n & webhook pipelines, or run automated endpoint reliability audits.",
+      "ctas": [
+        {
+          "label": "Get Webhook DLQ Shield ($99)",
+          "url": "https://pablian.gumroad.com/l/dtczmd",
+          "kind": "primary"
+        },
+        {
+          "label": "Run Webhook Endpoint Auditor on Apify",
+          "url": "https://apify.com/pabloian92/mcp-webhook-endpoint-auditor",
+          "kind": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase & PostgreSQL RLS Security",
+      "short_label": "Supabase RLS",
+      "accent": "#10b981",
+      "description": "Generate multi-tenant org_id policies, user-owned CRUD rules, Storage bucket ACLs, JWT claim checks, and audit PostgREST anon exposure before launch.",
+      "cta_headline": "Lock down Supabase RLS across every table and bucket",
+      "cta_copy": "Ship battle-tested RLS migration packs with automated CI verification, or scan live PostgREST schemas via MCP.",
+      "ctas": [
+        {
+          "label": "Get Supabase RLS Pro ($49)",
+          "url": "https://pablian.gumroad.com/l/scdaox",
+          "kind": "primary"
+        },
+        {
+          "label": "Run Supabase RLS Auditor on Apify",
+          "url": "https://apify.com/pabloian92/mcp-supabase-rls-auditor",
+          "kind": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "ai-mcp",
+      "name": "AI Agents, MCP & RAG Cost/Config",
+      "short_label": "AI, MCP & RAG",
+      "accent": "#06b6d4",
+      "description": "Validate MCP server.json manifests, model RAG chunking and embedding spend, benchmark PDF extraction vs Vision LLMs, and forecast Pay-Per-Event margins.",
+      "cta_headline": "Ship profitable MCP servers and deterministic AI data pipelines",
+      "cta_copy": "Launch faster with the MCP Launch Kit, extract structured PDF tables at $0.01/PDF, or integrate production NetOps APIs.",
+      "ctas": [
+        {
+          "label": "Get MCP Launch Kit ($29)",
+          "url": "https://pablian.gumroad.com/l/voenjr",
+          "kind": "primary"
+        },
+        {
+          "label": "Try PDF Table Extractor on Apify",
+          "url": "https://apify.com/pabloian92/pdf-table-extractor",
+          "kind": "secondary"
+        },
+        {
+          "label": "NetOps API Pro ($19/mo)",
+          "url": "https://pablian.gumroad.com/l/loollg",
+          "kind": "tertiary"
+        }
+      ]
+    },
+    {
+      "id": "mikrotik",
+      "name": "MikroTik RouterOS & ISP NetOps",
+      "short_label": "MikroTik NetOps",
+      "accent": "#f97316",
+      "description": "Generate Safe-Mode WAN firewall baselines, DNS amplification blocks, Winbox/SSH management ACLs, SNMPv3 hardening scripts, and ISP SLA downtime models.",
+      "cta_headline": "Audit MikroTik routers and ISP edges without manual CLI toil",
+      "cta_copy": "Automate continuous RouterOS security checks with our MCP ISP Network Auditor or subscribe to NetOps API Pro.",
+      "ctas": [
+        {
+          "label": "Run ISP Network Auditor on Apify",
+          "url": "https://apify.com/pabloian92/mcp-isp-network-auditor",
+          "kind": "primary"
+        },
+        {
+          "label": "Subscribe to NetOps API Pro ($19/mo)",
+          "url": "https://pablian.gumroad.com/l/loollg",
+          "kind": "secondary"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "slug": "stripe-webhook-hmac-tester",
+      "cluster": "webhooks",
+      "name": "Stripe Webhook HMAC Tester",
+      "badge": "Web Crypto SHA-256",
+      "short_desc": "Verify Stripe-Signature (t=...,v1=...) headers against raw JSON payloads locally with zero network calls.",
+      "title": "Stripe Webhook HMAC-SHA256 Signature Tester (Browser-Only) | DevAutoTools",
+      "meta_description": "Verify Stripe-Signature headers (t=...,v1=...) against raw webhook payloads using local Web Crypto HMAC-SHA256 with timestamp tolerance checks.",
+      "keywords": ["stripe webhook signature verifier", "stripe hmac sha256 tester", "stripe-signature v1 debugger", "webhook security"],
+      "usage_notes": "Paste the exact raw request body bytes (before JSON.parse re-serialization) along with your whsec_ signing secret. All HMAC calculations run locally via window.crypto.subtle.",
+      "related_slugs": ["shopify-webhook-hmac-verifier", "github-webhook-signature-checker", "idempotency-key-sha256-generator", "webhook-dlq-sizing-calculator"],
+      "faqs": [
+        {
+          "q": "Why does my Stripe webhook HMAC verification fail even with the right whsec_ secret?",
+          "a": "The most common cause is passing a re-serialized JSON object instead of the exact raw HTTP body bytes. Middleware like express.json() alters key order or whitespace, breaking the HMAC digest over `${timestamp}.${rawBody}`."
+        },
+        {
+          "q": "How does Stripe's timestamp tolerance protect against replay attacks?",
+          "a": "Stripe signs the Unix timestamp `t` alongside the raw payload. Rejecting signatures older than 300 seconds prevents an attacker from re-sending a captured valid webhook request hours later."
+        },
+        {
+          "q": "Does this tester send my whsec_ signing secret to any server?",
+          "a": "No. This page enforces a strict Content-Security-Policy with `connect-src 'none'`. Every HMAC-SHA256 digest is computed locally inside your browser using the Web Crypto API."
+        }
+      ]
+    },
+    {
+      "slug": "shopify-webhook-hmac-verifier",
+      "cluster": "webhooks",
+      "name": "Shopify Webhook HMAC Verifier",
+      "badge": "Base64 HMAC",
+      "short_desc": "Validate X-Shopify-Hmac-Sha256 Base64 digests locally against raw Shopify order and fulfillment payloads.",
+      "title": "Shopify Webhook HMAC-SHA256 Base64 Verifier (Client-Side) | DevAutoTools",
+      "meta_description": "Test and debug X-Shopify-Hmac-Sha256 Base64 webhook signatures locally in your browser using Web Crypto HMAC-SHA256 without leaking app secrets.",
+      "keywords": ["shopify webhook hmac verifier", "x-shopify-hmac-sha256 tester", "shopify base64 hmac", "shopify n8n webhook"],
+      "usage_notes": "Shopify encodes the raw HMAC-SHA256 bytes as Base64 rather than hex. Use your Shopify App client secret (not the Admin API access token) and the unmodified raw request body.",
+      "related_slugs": ["stripe-webhook-hmac-tester", "github-webhook-signature-checker", "webhook-dlq-sizing-calculator", "n8n-exponential-backoff-calculator"],
+      "faqs": [
+        {
+          "q": "Which secret does Shopify use to sign webhooks?",
+          "a": "Apps created in the Partner Dashboard sign webhooks with the App Client Secret. Admin-created webhooks use the shared secret shown in Settings > Notifications > Webhooks."
+        },
+        {
+          "q": "Why does Shopify use Base64 instead of hex for X-Shopify-Hmac-Sha256?",
+          "a": "Shopify specifies Base64 encoding of the 32-byte SHA-256 HMAC output, resulting in a 44-character string ending in `=`. Comparing against hex encoding will always mismatch."
+        },
+        {
+          "q": "What happens if my endpoint takes longer than 5 seconds to respond to Shopify?",
+          "a": "Shopify times out after 5 seconds and retries up to 19 times over 48 hours; persistent failures cause Shopify to delete your webhook subscription. Always verify HMAC, enqueue to a DLQ, and return HTTP 200 immediately."
+        }
+      ]
+    },
+    {
+      "slug": "github-webhook-signature-checker",
+      "cluster": "webhooks",
+      "name": "GitHub Webhook Signature Checker",
+      "badge": "sha256= Verifier",
+      "short_desc": "Verify X-Hub-Signature-256 hex signatures for GitHub push, PR, and release webhooks with zero server calls.",
+      "title": "GitHub Webhook X-Hub-Signature-256 Verifier (Offline) | DevAutoTools",
+      "meta_description": "Validate GitHub X-Hub-Signature-256 webhook headers against raw JSON payloads offline with Web Crypto HMAC-SHA256 and constant-time comparison.",
+      "keywords": ["github webhook signature checker", "x-hub-signature-256 verifier", "github hmac sha256", "github actions webhook"],
+      "usage_notes": "GitHub prefixes the lowercase hex HMAC-SHA256 digest with `sha256=`. Always verify `X-Hub-Signature-256` instead of the deprecated SHA-1 `X-Hub-Signature` header.",
+      "related_slugs": ["stripe-webhook-hmac-tester", "shopify-webhook-hmac-verifier", "idempotency-key-sha256-generator", "n8n-exponential-backoff-calculator"],
+      "faqs": [
+        {
+          "q": "Should I still support GitHub's X-Hub-Signature (SHA-1) header?",
+          "a": "No. SHA-1 is deprecated for security reasons. Always validate `X-Hub-Signature-256` using HMAC-SHA256 and reject requests missing the `sha256=` prefix."
+        },
+        {
+          "q": "Why should backend code use crypto.timingSafeEqual for signature comparison?",
+          "a": "Standard string equality (`===`) returns on the first mismatched byte, leaking timing side channels. Using constant-time comparison ensures attackers cannot infer signature bytes."
+        },
+        {
+          "q": "Can I use this tool to test GitHub App and Organization webhooks?",
+          "a": "Yes. Repository, Organization, and GitHub App webhooks all use the exact same `sha256=<hex>` HMAC-SHA256 algorithm over the raw HTTP request payload."
+        }
+      ]
+    },
+    {
+      "slug": "n8n-exponential-backoff-calculator",
+      "cluster": "webhooks",
+      "name": "n8n Exponential Backoff Calculator",
+      "badge": "Retry Planner",
+      "short_desc": "Compute retry schedules, jitter bands, total outage survival windows, and n8n Wait node backoff formulas.",
+      "title": "n8n Exponential Backoff & Retry Schedule Calculator | DevAutoTools",
+      "meta_description": "Calculate n8n exponential backoff delays, jitter ranges, total outage survival windows, and queue backlog with ready-to-paste n8n expressions.",
+      "keywords": ["n8n exponential backoff calculator", "webhook retry schedule", "jitter backoff formula", "n8n error workflow"],
+      "usage_notes": "Model how long your n8n retry loop can survive a downstream API outage before events spill into your Dead-Letter Queue. Add 20–30% jitter to avoid thundering-herd retries.",
+      "related_slugs": ["webhook-dlq-sizing-calculator", "idempotency-key-sha256-generator", "stripe-webhook-hmac-tester", "shopify-webhook-hmac-verifier"],
+      "faqs": [
+        {
+          "q": "Why is jitter critical in n8n webhook retry workflows?",
+          "a": "Without jitter, hundreds of workflows that failed during the same 10-second outage will retry at the exact same second, knocking a recovering API right back offline."
+        },
+        {
+          "q": "When should I stop retrying and route to a Dead-Letter Queue (DLQ)?",
+          "a": "Never retry 4xx client errors (except 429 Too Many Requests). For 5xx or network timeouts, cap retries once cumulative survival exceeds your SLA window (typically 15–60 minutes) and persist to a replayable DLQ."
+        },
+        {
+          "q": "How do I implement exponential backoff inside an n8n workflow?",
+          "a": "Track an `attempt` counter in workflow data or Postgres, compute `Math.min(cap, base * Math.pow(multiplier, attempt - 1))` with random jitter, and pass the result into a Wait node or scheduled DLQ replay query."
+        }
+      ]
+    },
+    {
+      "slug": "webhook-dlq-sizing-calculator",
+      "cluster": "webhooks",
+      "name": "Webhook DLQ Sizing & Revenue Risk Calculator",
+      "badge": "Capacity & ROI",
+      "short_desc": "Size Dead-Letter Queue storage, peak outage buffer depth, and dollar revenue-at-risk during downstream downtime.",
+      "title": "Webhook Dead-Letter Queue (DLQ) Sizing & Revenue Risk Calculator | DevAutoTools",
+      "meta_description": "Calculate webhook DLQ storage requirements, outage buffer capacity, PostgreSQL schema sizing, and revenue-at-risk from dropped Stripe or Shopify events.",
+      "keywords": ["webhook dlq calculator", "dead letter queue sizing", "webhook downtime revenue risk", "n8n dlq postgres"],
+      "usage_notes": "Enter peak webhook volume, average JSON payload size, and expected maximum outage duration to calculate disk allocation (including PostgreSQL index overhead) and unrecovered revenue exposure.",
+      "related_slugs": ["n8n-exponential-backoff-calculator", "idempotency-key-sha256-generator", "stripe-webhook-hmac-tester", "shopify-webhook-hmac-verifier"],
+      "faqs": [
+        {
+          "q": "Why does the calculator include a 2x index and JSONB overhead multiplier?",
+          "a": "Storing webhook payloads in PostgreSQL `jsonb` with indexes on `(status, next_retry_at)` and `idempotency_key` consumes roughly 1.8x–2.2x raw payload size on disk before WAL and replication."
+        },
+        {
+          "q": "Should I use PostgreSQL or Redis for a Webhook Dead-Letter Queue?",
+          "a": "PostgreSQL is preferred for payment and order webhooks because ACID durability, SQL inspection, and `FOR UPDATE SKIP LOCKED` replay queries prevent data loss on node restarts."
+        },
+        {
+          "q": "How long should failed webhook payloads be retained in a DLQ?",
+          "a": "Keep unresolved DLQ rows for at least 14–30 days to survive weekend outages and third-party vendor incidents, then archive resolved payloads to cold object storage."
+        }
+      ]
+    },
+    {
+      "slug": "idempotency-key-sha256-generator",
+      "cluster": "webhooks",
+      "name": "Idempotency Key SHA-256 Generator",
+      "badge": "Deduplication",
+      "short_desc": "Generate deterministic SHA-256 idempotency keys from canonicalized JSON payloads with Postgres & Redis commands.",
+      "title": "Deterministic SHA-256 Idempotency Key Generator for Webhooks | DevAutoTools",
+      "meta_description": "Build deterministic SHA-256 webhook idempotency keys from canonicalized JSON payloads with ignored volatile fields, Postgres ON CONFLICT, and Redis SET NX.",
+      "keywords": ["idempotency key generator", "webhook deduplication sha256", "canonical json hash", "n8n duplicate webhook prevention"],
+      "usage_notes": "Canonicalizes JSON keys recursively and strips volatile fields (like delivery timestamps or request IDs) before hashing with SHA-256, ensuring duplicate webhook deliveries produce the exact same key.",
+      "related_slugs": ["webhook-dlq-sizing-calculator", "n8n-exponential-backoff-calculator", "stripe-webhook-hmac-tester", "github-webhook-signature-checker"],
+      "faqs": [
+        {
+          "q": "Why canonicalize JSON keys before hashing an idempotency key?",
+          "a": "Two semantically identical JSON payloads with different key ordering (`{\"a\":1,\"b\":2}` vs `{\"b\":2,\"a\":1}`) would hash to different SHA-256 digests unless keys are sorted deterministically."
+        },
+        {
+          "q": "When should I use the provider's event ID versus a payload hash?",
+          "a": "Use the provider's native event ID (such as Stripe `evt_...` or GitHub `X-GitHub-Delivery`) when guaranteed unique per logical event; fall back to canonical payload hashing when integrating legacy webhooks without stable IDs."
+        },
+        {
+          "q": "How do I enforce idempotency atomically in PostgreSQL?",
+          "a": "Create a `UNIQUE` constraint on `idempotency_key` and execute `INSERT INTO webhook_events (...) VALUES (...) ON CONFLICT (idempotency_key) DO NOTHING RETURNING id;`. Only process downstream actions if a row is returned."
+        }
+      ]
+    },
+    {
+      "slug": "supabase-multitenant-org-rls-generator",
+      "cluster": "supabase",
+      "name": "Supabase Multi-Tenant Org RLS Generator",
+      "badge": "SQL Generator",
+      "short_desc": "Generate production ENABLE ROW LEVEL SECURITY + org_id membership USING/WITH CHECK SQL with covering indexes.",
+      "title": "Supabase Multi-Tenant Organization RLS Policy SQL Generator | DevAutoTools",
+      "meta_description": "Generate production-ready Supabase PostgreSQL multi-tenant org_id RLS policies with USING, WITH CHECK, role-based writes, and initPlan performance indexes.",
+      "keywords": ["supabase multi tenant rls generator", "postgres org_id row level security", "supabase rls sql builder", "b2b saas rls"],
+      "usage_notes": "Generates isolated B2B tenant policies backed by a membership table using `(SELECT auth.uid())` so PostgreSQL caches the JWT lookup once per statement instead of per row.",
+      "related_slugs": ["supabase-user-owned-rls-builder", "supabase-jwt-claim-rls-builder", "postgres-rls-bypass-checklist", "supabase-anon-exposure-estimator"],
+      "faqs": [
+        {
+          "q": "Why wrap auth.uid() inside (SELECT auth.uid()) in Supabase RLS policies?",
+          "a": "Wrapping `auth.uid()` in a scalar subquery allows PostgreSQL's planner to evaluate it once as an InitPlan rather than invoking the function on every candidate row, often delivering 10x–100x faster queries."
+        },
+        {
+          "q": "Why do UPDATE policies need both USING and WITH CHECK clauses?",
+          "a": "`USING` restricts which existing rows a user may target, while `WITH CHECK` prevents the user from mutating `org_id` to move a row into another tenant's organization."
+        },
+        {
+          "q": "Should I add an index on org_memberships(user_id, org_id)?",
+          "a": "Yes. Without a composite index on the membership lookup columns, every RLS-protected query triggers a sequential scan across `org_memberships`."
+        }
+      ]
+    },
+    {
+      "slug": "supabase-user-owned-rls-builder",
+      "cluster": "supabase",
+      "name": "Supabase User-Owned RLS Builder",
+      "badge": "CRUD Policies",
+      "short_desc": "Build auth.uid() = user_id SELECT, INSERT, UPDATE, and DELETE policies with optional soft-delete and public-read modes.",
+      "title": "Supabase User-Owned Row Level Security (auth.uid) SQL Builder | DevAutoTools",
+      "meta_description": "Generate Supabase PostgreSQL CRUD RLS policies scoped to auth.uid() = user_id with soft-delete filtering, public-read toggles, and owner column indexes.",
+      "keywords": ["supabase auth.uid rls generator", "user owned row level security", "supabase crud policies sql", "postgres rls builder"],
+      "usage_notes": "Use this builder for B2C tables (profiles, notes, API keys, user settings) where each row belongs directly to a single authenticated user UUID.",
+      "related_slugs": ["supabase-multitenant-org-rls-generator", "supabase-storage-bucket-rls-generator", "postgres-rls-bypass-checklist", "supabase-anon-exposure-estimator"],
+      "faqs": [
+        {
+          "q": "Why avoid FOR ALL policies when public read or soft deletes are enabled?",
+          "a": "Splitting policies into explicit `SELECT`, `INSERT`, `UPDATE`, and `DELETE` blocks avoids accidental privilege escalation where a permissive read rule unintentionally authorizes writes."
+        },
+        {
+          "q": "Should policies specify TO authenticated explicitly?",
+          "a": "Yes. Adding `TO authenticated` lets PostgreSQL skip policy evaluation entirely for anonymous (`anon`) requests and makes intent crystal clear during security audits."
+        },
+        {
+          "q": "What happens if I enable RLS on a table without creating any policies?",
+          "a": "PostgreSQL defaults to deny-all for non-owner roles (`anon` and `authenticated`). Only table owners and `BYPASSRLS` roles (like `service_role`) can access rows until explicit policies are created."
+        }
+      ]
+    },
+    {
+      "slug": "supabase-storage-bucket-rls-generator",
+      "cluster": "supabase",
+      "name": "Supabase Storage Bucket RLS Generator",
+      "badge": "storage.objects",
+      "short_desc": "Create folder-scoped storage.objects RLS SQL policies for private user uploads, org folders, or public assets.",
+      "title": "Supabase Storage Bucket RLS Policy Generator (storage.objects) | DevAutoTools",
+      "meta_description": "Generate Supabase storage.objects RLS SQL policies using storage.foldername(name) for user-isolated uploads, org folders, and public-read buckets.",
+      "keywords": ["supabase storage rls generator", "storage.objects policy sql", "supabase bucket security", "storage.foldername rls"],
+      "usage_notes": "Supabase Storage stores object metadata in `storage.objects`. Always scope every policy to `bucket_id = '<your-bucket>'` and enforce path-prefix ownership via `(storage.foldername(name))[1]`.",
+      "related_slugs": ["supabase-user-owned-rls-builder", "supabase-multitenant-org-rls-generator", "supabase-jwt-claim-rls-builder", "postgres-rls-bypass-checklist"],
+      "faqs": [
+        {
+          "q": "Does marking a Supabase Storage bucket as Private automatically block uploads?",
+          "a": "Private buckets require signed URLs or authenticated headers to download, but access control is still enforced via `storage.objects` RLS policies for `SELECT`, `INSERT`, `UPDATE`, and `DELETE`."
+        },
+        {
+          "q": "How does (storage.foldername(name))[1] prevent cross-user file access?",
+          "a": "PostgreSQL arrays are 1-indexed, so `(storage.foldername(name))[1]` extracts the top-level folder segment from a path like `<user_uuid>/invoice.pdf` and enforces exact equality with `(SELECT auth.uid())::text`."
+        },
+        {
+          "q": "Why do upsert uploads fail if I only create an INSERT policy on storage.objects?",
+          "a": "Supabase Storage `upsert: true` checks both `INSERT` and `UPDATE` (plus `SELECT` to detect existing objects). Include `SELECT` and `UPDATE` policies scoped to the same folder prefix."
+        }
+      ]
+    },
+    {
+      "slug": "supabase-jwt-claim-rls-builder",
+      "cluster": "supabase",
+      "name": "Supabase JWT Claim RLS Builder",
+      "badge": "RBAC / Claims",
+      "short_desc": "Generate secure app_metadata and custom JWT claim RLS SQL while flagging insecure user_metadata patterns.",
+      "title": "Supabase JWT Claim & app_metadata RLS Policy Builder | DevAutoTools",
+      "meta_description": "Generate PostgreSQL RLS policies using auth.jwt() app_metadata and custom claims safely, with built-in warnings against exploitable user_metadata checks.",
+      "keywords": ["supabase jwt rls policy", "app_metadata vs user_metadata rls", "auth.jwt postgres sql", "supabase rbac rls"],
+      "usage_notes": "Never read authorization roles from `user_metadata` because end users can overwrite `user_metadata` directly via `supabase.auth.updateUser()`. Use `app_metadata` or Custom Access Token Hooks.",
+      "related_slugs": ["supabase-multitenant-org-rls-generator", "postgres-rls-bypass-checklist", "supabase-user-owned-rls-builder", "supabase-anon-exposure-estimator"],
+      "faqs": [
+        {
+          "q": "Why is checking user_metadata inside an RLS policy a critical vulnerability?",
+          "a": "Any authenticated user can call `supabase.auth.updateUser({ data: { role: 'admin' } })` from the browser console and grant themselves admin access if your RLS checks `user_metadata`."
+        },
+        {
+          "q": "How do I safely set roles in app_metadata or custom JWT claims?",
+          "a": "Write `app_metadata` exclusively from a trusted backend using the `service_role` Admin API, or inject signed claims dynamically using a Supabase Postgres Custom Access Token Auth Hook."
+        },
+        {
+          "q": "When do updated JWT claims take effect in RLS policies?",
+          "a": "JWT claims are baked into the access token until it expires or the client calls `supabase.auth.refreshSession()`. For instant revocation, combine JWT checks with a database membership table."
+        }
+      ]
+    },
+    {
+      "slug": "postgres-rls-bypass-checklist",
+      "cluster": "supabase",
+      "name": "PostgreSQL RLS Bypass & Hardening Checklist",
+      "badge": "Audit Scorer",
+      "short_desc": "Interactive 10-point RLS security audit that scores your posture and generates targeted SQL remediation scripts.",
+      "title": "PostgreSQL & Supabase RLS Bypass Audit Checklist + SQL Fixes | DevAutoTools",
+      "meta_description": "Audit PostgreSQL and Supabase Row Level Security for SECURITY DEFINER, view bypasses, anon grants, and missing WITH CHECK clauses with auto-generated SQL fixes.",
+      "keywords": ["postgres rls bypass checklist", "security definer rls vulnerability", "security_invoker view postgres", "supabase security audit"],
+      "usage_notes": "Check off every control verified in your production database. Unchecked items automatically compile into a prioritized SQL remediation script you can review and apply.",
+      "related_slugs": ["supabase-anon-exposure-estimator", "supabase-multitenant-org-rls-generator", "supabase-jwt-claim-rls-builder", "supabase-storage-bucket-rls-generator"],
+      "faqs": [
+        {
+          "q": "How can a PostgreSQL View silently bypass Row Level Security?",
+          "a": "Prior to explicitly setting `WITH (security_invoker = true)` (PostgreSQL 15+), views execute with the permissions of the view creator (often `postgres`), completely bypassing the caller's RLS policies."
+        },
+        {
+          "q": "Why must SECURITY DEFINER functions set search_path = ''?",
+          "a": "Without a locked `search_path`, an attacker who can create objects in a writable schema may shadow operators or tables invoked inside the privileged function, achieving privilege escalation."
+        },
+        {
+          "q": "Does ENABLE ROW LEVEL SECURITY apply to the table owner?",
+          "a": "By default, table owners bypass RLS unless you also run `ALTER TABLE ... FORCE ROW LEVEL SECURITY;` (note that superusers and `BYPASSRLS` roles still bypass RLS)."
+        }
+      ]
+    },
+    {
+      "slug": "supabase-anon-exposure-estimator",
+      "cluster": "supabase",
+      "name": "Supabase Anon Exposure & Blast-Radius Estimator",
+      "badge": "Risk Model",
+      "short_desc": "Quantify PostgREST anon key blast radius, policy coverage ratio, and generate immediate lockdown discovery SQL.",
+      "title": "Supabase Anon Key Exposure & PostgREST Blast-Radius Estimator | DevAutoTools",
+      "meta_description": "Estimate PostgREST anon key data exposure, RLS policy coverage %, and blast-radius severity for Supabase apps, plus copyable schema lockdown SQL.",
+      "keywords": ["supabase anon key exposure", "postgrest rls coverage", "supabase data leak estimator", "public schema rls audit"],
+      "usage_notes": "Your Supabase `anon` key is intentionally public in frontend bundles. Security depends 100% on RLS and schema grants—enter your schema counts to quantify exposure and generate an audit query.",
+      "related_slugs": ["postgres-rls-bypass-checklist", "supabase-multitenant-org-rls-generator", "supabase-user-owned-rls-builder", "supabase-storage-bucket-rls-generator"],
+      "faqs": [
+        {
+          "q": "Is exposing the Supabase anon key in frontend JavaScript a vulnerability?",
+          "a": "No—the `anon` key is designed to be public. The actual vulnerability occurs when tables in the exposed `public` schema lack RLS or have overly permissive `USING (true)` policies."
+        },
+        {
+          "q": "How can someone enumerate exposed tables using only the anon key?",
+          "a": "By default, PostgREST serves an OpenAPI schema document at `/rest/v1/` listing every table and RPC accessible to the `anon` role, making unprotected tables trivial to query in seconds."
+        },
+        {
+          "q": "How do I find every public table missing RLS right now?",
+          "a": "Query `SELECT schemaname, tablename FROM pg_tables WHERE schemaname = 'public' AND rowsecurity = false;` in the Supabase SQL Editor and enable RLS or move internal tables to a private schema."
+        }
+      ]
+    },
+    {
+      "slug": "mcp-server-json-manifest-validator",
+      "cluster": "ai-mcp",
+      "name": "MCP server.json Manifest Validator",
+      "badge": "Schema & SSRF",
+      "short_desc": "Validate MCP server.json manifests for semver, transport config, JSON Schema tool definitions, and SSRF guardrails.",
+      "title": "MCP server.json Manifest & Tool Schema Validator (Offline) | DevAutoTools",
+      "meta_description": "Validate Model Context Protocol (MCP) server.json manifests locally for semver, transport declarations, tool inputSchema compliance, and SSRF safety checks.",
+      "keywords": ["mcp server.json validator", "model context protocol manifest checker", "mcp tool inputschema lint", "mcp ssrf security"],
+      "usage_notes": "Paste your MCP `server.json` or tool manifest to catch missing JSON Schema properties, invalid semver, deprecated transport fields, and unguarded URL inputs before publishing to MCP registries.",
+      "related_slugs": ["apify-ppe-margin-calculator", "ai-agent-unit-economics-calculator", "rag-chunk-token-cost-calculator", "pdf-table-batch-cost-estimator"],
+      "faqs": [
+        {
+          "q": "What transport values should modern MCP servers declare?",
+          "a": "Use `stdio` for local CLI execution or `streamable-http` for remote hosted servers. Legacy HTTP+SSE (`sse`) is being superseded by Streamable HTTP in newer MCP specs."
+        },
+        {
+          "q": "Why does this validator flag tool inputs named url, endpoint, or host?",
+          "a": "MCP servers that fetch user-supplied URLs without blocking private RFC1918/loopback/cloud-metadata IPs (like `169.254.169.254`) are prime targets for Server-Side Request Forgery (SSRF)."
+        },
+        {
+          "q": "What makes a tool inputSchema valid for MCP clients like Claude or Cursor?",
+          "a": "Each tool must declare `type: \"object\"`, explicit `properties` with descriptions, and a `required` array so LLM tool-calling layers produce deterministic structured arguments."
+        }
+      ]
+    },
+    {
+      "slug": "rag-chunk-token-cost-calculator",
+      "cluster": "ai-mcp",
+      "name": "RAG Chunk & Token Cost Calculator",
+      "badge": "Token FinOps",
+      "short_desc": "Estimate corpus chunks, overlap overhead, embedding cost, vector RAM footprint, and monthly RAG query spend.",
+      "title": "RAG Chunk Size, Overlap & Monthly Token Cost Calculator | DevAutoTools",
+      "meta_description": "Calculate RAG document chunk counts, overlap token inflation, embedding costs, vector database RAM sizing, and monthly LLM query spend.",
+      "keywords": ["rag token cost calculator", "chunk size overlap calculator", "vector db ram estimator", "embedding cost model"],
+      "usage_notes": "Dial in chunk size (typically 400–800 tokens) and overlap (10–20%) to balance retrieval precision against embedding inflation and per-query context costs.",
+      "related_slugs": ["pdf-table-batch-cost-estimator", "rss-rag-freshness-planner", "ai-agent-unit-economics-calculator", "mcp-server-json-manifest-validator"],
+      "faqs": [
+        {
+          "q": "How does chunk overlap affect my embedding and storage bill?",
+          "a": "A 20% overlap increases effective stored chunks and embedding tokens by `1 / (1 - 0.20) = 1.25x` (+25%). Pushing overlap to 50% doubles both vector storage and indexing spend."
+        },
+        {
+          "q": "How much RAM do 1536-dimensional vectors consume in a vector index?",
+          "a": "Each 1536-dim float32 vector uses 6,144 bytes (~6 KB) raw, or roughly 9–10 KB including HNSW graph overhead. Scalar int8 quantization cuts RAM requirements by ~4x."
+        },
+        {
+          "q": "Why is LLM context cost usually 10x–50x higher than embedding cost?",
+          "a": "Embeddings are paid once per document ingest at pennies per million tokens, whereas Top-K retrieved chunks are billed on every single user query at generation model input rates."
+        }
+      ]
+    },
+    {
+      "slug": "pdf-table-batch-cost-estimator",
+      "cluster": "ai-mcp",
+      "name": "PDF Table Batch Cost Estimator",
+      "badge": "PyMuPDF vs Vision",
+      "short_desc": "Compare deterministic PyMuPDF Pay-Per-Event ($0.01/PDF) against Vision LLM batch extraction across 1k–100k PDFs.",
+      "title": "PDF Table Extraction Cost Estimator: PyMuPDF ($0.01) vs Vision LLMs | DevAutoTools",
+      "meta_description": "Compare deterministic PyMuPDF table extraction ($0.01/PDF) against GPT-4o and Claude Vision LLM batch processing costs across 1,000 to 100,000 PDFs.",
+      "keywords": ["pdf table extraction cost", "pymupdf vs vision llm cost", "batch pdf parsing pricing", "apify pdf table extractor"],
+      "usage_notes": "Vision LLMs charge per page image token plus output tokens and suffer hallucinated digits on dense financial tables. Deterministic PyMuPDF extraction prices flat per PDF with zero hallucination.",
+      "related_slugs": ["rag-chunk-token-cost-calculator", "apify-ppe-margin-calculator", "ai-agent-unit-economics-calculator", "rss-rag-freshness-planner"],
+      "faqs": [
+        {
+          "q": "When should I use deterministic PyMuPDF extraction instead of a Vision LLM?",
+          "a": "Use deterministic vector/text extraction for digitally generated PDFs (invoices, bank statements, government reports, catalogs). Reserve Vision LLMs only for handwritten or severely degraded scans."
+        },
+        {
+          "q": "Why do Vision LLM PDF pipelines get expensive at scale?",
+          "a": "A 10-page PDF rendered at high resolution consumes 10,000–18,000 vision input tokens plus structured JSON output tokens, making multi-page batches 5x–25x pricier than deterministic parsing."
+        },
+        {
+          "q": "Can deterministic PDF extraction output clean JSON and CSV for RAG ingestion?",
+          "a": "Yes. Deterministic table extractors preserve exact row/column coordinates and emit strict JSON arrays or Markdown/CSV tables ready for downstream chunking or SQL loading."
+        }
+      ]
+    },
+    {
+      "slug": "rss-rag-freshness-planner",
+      "cluster": "ai-mcp",
+      "name": "RSS-to-RAG Freshness & Dedupe Planner",
+      "badge": "Ingestion SLA",
+      "short_desc": "Calculate RSS polling schedules, deduplication token savings, freshness SLAs, and monthly PPE ingestion spend.",
+      "title": "RSS-to-RAG Freshness SLA, Polling & Dedupe Cost Planner | DevAutoTools",
+      "meta_description": "Plan RSS news feed polling intervals for RAG pipelines, calculate deduplication embedding savings, cron schedules, and monthly Pay-Per-Event ingestion costs.",
+      "keywords": ["rss rag pipeline planner", "news feed freshness sla", "rss deduplication savings", "llm news aggregator cost"],
+      "usage_notes": "Model polling cadence across dozens or hundreds of industry RSS feeds while quantifying how URL/content-hash deduplication slashes redundant embedding and summarization spend.",
+      "related_slugs": ["rag-chunk-token-cost-calculator", "pdf-table-batch-cost-estimator", "apify-ppe-margin-calculator", "ai-agent-unit-economics-calculator"],
+      "faqs": [
+        {
+          "q": "How often should an AI news RAG pipeline poll RSS feeds?",
+          "a": "Most B2B intelligence feeds update every 30–120 minutes. Polling faster than 15 minutes rarely improves freshness unless monitoring breaking financial or security advisories."
+        },
+        {
+          "q": "Why does deduplication matter so much in multi-feed RSS aggregation?",
+          "a": "Syndicated wire stories and tracking-parameter variants (`utm_source=...`) commonly account for 25%–45% of raw items. Canonical URL + SHA-256 content hashing avoids paying to embed duplicates."
+        },
+        {
+          "q": "What cron expression matches my chosen polling interval?",
+          "a": "The planner automatically emits a valid standard 5-field UTC cron expression matching your polling interval so you can paste it directly into Apify Schedules, n8n, or GitHub Actions."
+        }
+      ]
+    },
+    {
+      "slug": "apify-ppe-margin-calculator",
+      "cluster": "ai-mcp",
+      "name": "Apify Pay-Per-Event Margin Calculator",
+      "badge": "Store Economics",
+      "short_desc": "Model Apify Store Pay-Per-Event pricing, Compute Unit (CU) burn, 80% creator payout, and net monthly profit.",
+      "title": "Apify Store Pay-Per-Event (PPE) Pricing & Margin Calculator | DevAutoTools",
+      "meta_description": "Calculate Apify Store Pay-Per-Event revenue, Compute Unit (CU) costs, 80% creator share, net profit margin, and break-even runs per month.",
+      "keywords": ["apify pay per event calculator", "apify actor pricing margin", "compute unit cost calculator", "mcp monetization apify"],
+      "usage_notes": "Simulate Pay-Per-Event (PPE) monetization for Apify Actors and MCP tools. Compare unit margins across `$0.01`, `$0.03`, `$0.05`, and `$0.10` event tiers before publishing.",
+      "related_slugs": ["mcp-server-json-manifest-validator", "pdf-table-batch-cost-estimator", "ai-agent-unit-economics-calculator", "rss-rag-freshness-planner"],
+      "faqs": [
+        {
+          "q": "How does Apify Pay-Per-Event (PPE) payout work for Actor creators?",
+          "a": "Under standard Apify Store monetization, creators earn 80% of gross event revenue minus underlying platform compute costs for runs billed under PPE pricing."
+        },
+        {
+          "q": "How can I maximize net margin on a Pay-Per-Event Actor?",
+          "a": "Minimize Compute Unit (CU) consumption by using lightweight HTTP/API calls or deterministic libraries (like PyMuPDF or pure Python/Node) instead of spinning up heavy headless browsers unnecessarily."
+        },
+        {
+          "q": "What is a healthy net margin target for micro-SaaS MCP Actors?",
+          "a": "Aim for 65%–85% net margin after compute and platform share so low-volume tiers remain profitable even when users trigger small 1-item test runs."
+        }
+      ]
+    },
+    {
+      "slug": "ai-agent-unit-economics-calculator",
+      "cluster": "ai-mcp",
+      "name": "AI Agent Unit Economics Calculator",
+      "badge": "Multi-Step ROI",
+      "short_desc": "Model cost per resolved ticket/workflow across Frontier, Mid-Tier, Fast-Economy, and Local/NIM LLM tiers.",
+      "title": "AI Agent Unit Economics & Multi-Step LLM ROI Calculator | DevAutoTools",
+      "meta_description": "Calculate AI agent cost per resolved workflow across multi-step tool calls, prompt caching ratios, LLM pricing tiers, and human labor ROI.",
+      "keywords": ["ai agent unit economics", "llm workflow cost calculator", "multi step agent roi", "prompt caching savings"],
+      "usage_notes": "Multi-step agents compound prompt tokens on every tool-call turn. Model prompt cache hit rates and compare side-by-side economics across Frontier, Mid-Tier, Economy, and Zero-Token tiers.",
+      "related_slugs": ["rag-chunk-token-cost-calculator", "apify-ppe-margin-calculator", "mcp-server-json-manifest-validator", "pdf-table-batch-cost-estimator"],
+      "faqs": [
+        {
+          "q": "Why do multi-step AI agents cost far more than single-turn chat completions?",
+          "a": "Each tool-call iteration re-sends the system prompt, tool schemas, and accumulated conversation history, causing input token volume to grow quadratically unless pruned or cached."
+        },
+        {
+          "q": "How much can prompt caching reduce agent unit costs?",
+          "a": "With stable system prompts and tool definitions, 60%–80% input cache hit ratios commonly cut total input token spend by 45%–70% on supported LLM providers."
+        },
+        {
+          "q": "Why factor in Automation Resolution Rate when calculating cost per resolved task?",
+          "a": "If an agent resolves 75% of tickets and escalates 25% to humans, the true cost per resolved ticket must absorb the token spend of failed/escalated attempts as well."
+        }
+      ]
+    },
+    {
+      "slug": "mikrotik-wan-firewall-generator",
+      "cluster": "mikrotik",
+      "name": "MikroTik WAN Firewall Baseline Generator",
+      "badge": "RouterOS v6/v7",
+      "short_desc": "Generate Safe-Mode hardened /ip firewall filter rules with FastTrack, state tracking, and WAN drop defaults.",
+      "title": "MikroTik RouterOS WAN Firewall Baseline Script Generator | DevAutoTools",
+      "meta_description": "Generate hardened MikroTik RouterOS v6/v7 /ip firewall filter scripts with established/related accept, invalid drop, FastTrack, and WAN default-deny rules.",
+      "keywords": ["mikrotik wan firewall generator", "routeros firewall baseline script", "mikrotik fasttrack config", "mikrotik security hardening"],
+      "usage_notes": "Generates a clean stateful RouterOS firewall baseline. Always press Ctrl+X (Safe Mode) in Terminal before pasting firewall rules on a remote router so broken connectivity auto-reverts.",
+      "related_slugs": ["mikrotik-dns-amplification-blocker", "mikrotik-winbox-ssh-acl-generator", "mikrotik-safe-mode-patch-checklist", "mikrotik-snmp-hardening-builder"],
+      "faqs": [
+        {
+          "q": "Why must 'accept established,related,untracked' sit at the top of input and forward chains?",
+          "a": "RouterOS evaluates filter rules top-to-bottom. Placing established/related first keeps active SSH/Winbox sessions alive and offloads 95%+ of packets from traversing downstream rules."
+        },
+        {
+          "q": "When should I disable FastTrack on a MikroTik router?",
+          "a": "Disable FastTrack (or exclude specific traffic) if you rely on Simple Queues, IPsec policy encryption, or per-connection mangle/QoS accounting, since FastTracked packets bypass those queues."
+        },
+        {
+          "q": "How does MikroTik Safe Mode protect remote engineers from lockouts?",
+          "a": "Pressing `Ctrl+X` enters Safe Mode. If your firewall change drops your management session unexpectedly, RouterOS automatically rolls back every command executed during that Safe Mode session."
+        }
+      ]
+    },
+    {
+      "slug": "mikrotik-dns-amplification-blocker",
+      "cluster": "mikrotik",
+      "name": "MikroTik DNS Amplification Blocker",
+      "badge": "Port 53 Drop",
+      "short_desc": "Generate RouterOS rules to block open UDP/TCP port 53 resolver abuse from WAN while preserving LAN DNS.",
+      "title": "MikroTik Open DNS Resolver & Port 53 Amplification Blocker | DevAutoTools",
+      "meta_description": "Generate MikroTik RouterOS /ip firewall filter rules to block WAN UDP/TCP port 53 DNS amplification attacks while keeping internal LAN DNS working.",
+      "keywords": ["mikrotik dns amplification blocker", "routeros block port 53 wan", "mikrotik open dns resolver fix", "isp ddos mitigation"],
+      "usage_notes": "Open DNS resolvers on MikroTik WAN interfaces are abused in 50x–70x UDP amplification DDoS attacks and saturate ISP uplinks. Apply these rules above any permissive WAN accept rules.",
+      "related_slugs": ["mikrotik-wan-firewall-generator", "mikrotik-winbox-ssh-acl-generator", "mikrotik-snmp-hardening-builder", "mikrotik-safe-mode-patch-checklist"],
+      "faqs": [
+        {
+          "q": "Why do MikroTik routers become open DNS resolvers by default when caching is enabled?",
+          "a": "Enabling `/ip dns set allow-remote-requests=yes` opens UDP/TCP port 53 on ALL interfaces—including WAN—unless an input firewall rule explicitly drops port 53 arriving on WAN."
+        },
+        {
+          "q": "Should I block both UDP 53 and TCP 53 from WAN?",
+          "a": "Yes. UDP 53 drives volumetric amplification floods, while TCP 53 allows zone transfers and fallback queries. Dropping both on `in-interface-list=WAN` closes the exposure completely."
+        },
+        {
+          "q": "Will blocking port 53 on WAN input break DNS resolution for my LAN clients?",
+          "a": "No. Outbound DNS queries initiated by the router return as `established,related` connections and are permitted by the top stateful rule, while LAN clients reach the router over the LAN interface."
+        }
+      ]
+    },
+    {
+      "slug": "mikrotik-winbox-ssh-acl-generator",
+      "cluster": "mikrotik",
+      "name": "MikroTik Winbox & SSH Management ACL Generator",
+      "badge": "Mgmt Lockdown",
+      "short_desc": "Build MGMT_ALLOWED address-lists, /ip service restrictions, and safe-order Winbox/SSH firewall rules.",
+      "title": "MikroTik Winbox & SSH Management ACL Hardening Generator | DevAutoTools",
+      "meta_description": "Generate MikroTik RouterOS management address-lists, /ip service CIDR restrictions, and safe-order Winbox/SSH firewall lockdown scripts.",
+      "keywords": ["mikrotik winbox acl generator", "routeros ssh lockdown", "mikrotik ip service hardening", "disable telnet ftp mikrotik"],
+      "usage_notes": "Restricts Winbox and SSH exclusively to trusted management CIDRs via both `/ip service` and `/ip firewall filter`, and disables plaintext services (Telnet, FTP, WWW, unencrypted API).",
+      "related_slugs": ["mikrotik-wan-firewall-generator", "mikrotik-safe-mode-patch-checklist", "mikrotik-snmp-hardening-builder", "mikrotik-dns-amplification-blocker"],
+      "faqs": [
+        {
+          "q": "Why restrict management in both /ip service and /ip firewall filter?",
+          "a": "Setting `address=` in `/ip service` enforces application-layer CIDR filtering, while `/ip firewall filter` drops unauthorized SYN packets before the service daemon even sees them—giving defense-in-depth."
+        },
+        {
+          "q": "Does changing Winbox from port 8291 to a custom port replace an ACL?",
+          "a": "No. Port scanning bots discover non-standard Winbox ports within hours. Always restrict access to trusted VPN/management subnets via `address-list` and firewall rules."
+        },
+        {
+          "q": "How do I avoid locking myself out when applying management ACLs?",
+          "a": "Verify your current source IP is included in `MGMT_ALLOWED`, activate Safe Mode (`Ctrl+X`), apply the `accept` rule before the `drop` rule, and open a second test Winbox/SSH session before exiting Safe Mode."
+        }
+      ]
+    },
+    {
+      "slug": "mikrotik-snmp-hardening-builder",
+      "cluster": "mikrotik",
+      "name": "MikroTik SNMP Hardening Script Builder",
+      "badge": "SNMPv3 / ACL",
+      "short_desc": "Disable default 'public' SNMP community, scope monitoring server CIDRs, and enforce SNMPv3 AuthPriv.",
+      "title": "MikroTik RouterOS SNMPv3 & Community Hardening Script Builder | DevAutoTools",
+      "meta_description": "Generate MikroTik RouterOS SNMP hardening scripts to remove default public communities, restrict monitoring CIDRs, configure SNMPv3 AuthPriv, and block WAN UDP 161.",
+      "keywords": ["mikrotik snmp hardening", "routeros disable public snmp", "mikrotik snmpv3 authpriv", "isp snmp security"],
+      "usage_notes": "Exposed SNMPv2c `public` communities leak full routing tables, interface names, and ARP caches—and can be abused for SNMP amplification. Lock SNMP to your NMS IP and prefer SNMPv3 AuthPriv.",
+      "related_slugs": ["mikrotik-winbox-ssh-acl-generator", "mikrotik-wan-firewall-generator", "mikrotik-dns-amplification-blocker", "mikrotik-safe-mode-patch-checklist"],
+      "faqs": [
+        {
+          "q": "Why is leaving the default 'public' SNMP community enabled risky on ISP routers?",
+          "a": "Anyone able to reach UDP 161 can query full interface counters, customer subnets, and router metadata—and spoofed GetBulkRequests can turn the router into an amplification reflector."
+        },
+        {
+          "q": "What is the difference between SNMPv3 AuthPriv and SNMPv2c?",
+          "a": "SNMPv2c transmits community strings and responses in plaintext. SNMPv3 AuthPriv authenticates requests with SHA and encrypts payloads with AES, preventing eavesdropping and spoofing."
+        },
+        {
+          "q": "Should write-access ever be enabled on RouterOS SNMP communities?",
+          "a": "Keep `write-access=no` unless a tightly isolated NMS strictly requires SNMP SET operations. Read-only monitoring covers 99% of ISP telemetry use cases safely."
+        }
+      ]
+    },
+    {
+      "slug": "mikrotik-safe-mode-patch-checklist",
+      "cluster": "mikrotik",
+      "name": "MikroTik Safe-Mode Patch Pre-Flight Checklist",
+      "badge": "Zero-Lockout Ops",
+      "short_desc": "Interactive 8-step RouterOS pre-flight, Safe Mode, and rollback verification checklist for remote maintenance.",
+      "title": "MikroTik Safe-Mode & Remote Maintenance Pre-Flight Checklist | DevAutoTools",
+      "meta_description": "Run an interactive 8-step MikroTik RouterOS Safe-Mode pre-flight checklist with backup CLI commands and instant rollback steps before touching live ISP routers.",
+      "keywords": ["mikrotik safe mode checklist", "routeros maintenance preflight", "prevent mikrotik lockout", "routeros backup rollback"],
+      "usage_notes": "Complete every pre-flight item before modifying firewall, routing, VLAN, or bridge settings on a remote MikroTik device to eliminate truck rolls and accidental lockouts.",
+      "related_slugs": ["mikrotik-wan-firewall-generator", "mikrotik-winbox-ssh-acl-generator", "isp-downtime-sla-cost-calculator", "mikrotik-dns-amplification-blocker"],
+      "faqs": [
+        {
+          "q": "What is the difference between /export and /system backup save on MikroTik?",
+          "a": "`/export` creates a human-readable `.rsc` script portable across hardware models and RouterOS versions, whereas `.backup` is a binary snapshot intended only for restoring the exact same device."
+        },
+        {
+          "q": "How many changes can MikroTik Safe Mode buffer before committing?",
+          "a": "RouterOS Safe Mode buffers up to 100 undo actions. For large scripts exceeding 100 commands, apply changes in smaller staged batches or use a scheduled reboot watchdog script."
+        },
+        {
+          "q": "Why test a second SSH or Winbox login before exiting Safe Mode?",
+          "a": "Your existing session stays alive under the `established,related` rule even if you accidentally broke new incoming connections. Opening a fresh second session proves new logins still succeed."
+        }
+      ]
+    },
+    {
+      "slug": "isp-downtime-sla-cost-calculator",
+      "cluster": "mikrotik",
+      "name": "ISP Downtime & SLA Cost Calculator",
+      "badge": "99.9% vs 99.99%",
+      "short_desc": "Compare 99.9% vs 99.99% SLA outage minutes, support call spikes, SLA credits, and annual subscriber churn cost.",
+      "title": "ISP Downtime SLA Cost & Subscriber Churn Calculator (99.9% vs 99.99%) | DevAutoTools",
+      "meta_description": "Calculate ISP outage minutes per month, support ticket surges, SLA credit payouts, and subscriber churn revenue loss when upgrading from 99.9% to 99.99% uptime.",
+      "keywords": ["isp downtime cost calculator", "99.9 vs 99.99 uptime minutes", "telecom sla churn calculator", "netops monitoring roi"],
+      "usage_notes": "Translate technical uptime percentages into CFO-ready monthly and annual dollar impact, including support desk overload and subscriber churn from preventable core router incidents.",
+      "related_slugs": ["mikrotik-safe-mode-patch-checklist", "mikrotik-wan-firewall-generator", "mikrotik-dns-amplification-blocker", "mikrotik-snmp-hardening-builder"],
+      "faqs": [
+        {
+          "q": "How many minutes of downtime per year is 99.9% versus 99.99% availability?",
+          "a": "99.9% ('three nines') allows 8.76 hours (525.6 minutes) of downtime per year (~43.8 min/month), whereas 99.99% ('four nines') permits only 52.56 minutes per year (~4.38 min/month)."
+        },
+        {
+          "q": "Why does subscriber churn usually dwarf direct SLA credits for ISPs?",
+          "a": "Pro-rata SLA credits typically refund a few dollars per outage, whereas losing even 0.5% of subscribers permanently forfeits 12–24 months of recurring ARPU plus new customer acquisition cost."
+        },
+        {
+          "q": "How does proactive RouterOS security and telemetry auditing reduce downtime?",
+          "a": "Catching open DNS resolvers, expired certificates, saturation trends, and misconfigured ACLs before peak evening traffic prevents both DDoS-induced blackouts and emergency maintenance errors."
+        }
+      ]
+    }
+  ]
+}

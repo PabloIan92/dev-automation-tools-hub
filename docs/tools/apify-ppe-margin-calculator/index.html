@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>Apify Store Pay-Per-Event (PPE) Pricing &amp; Margin Calculator | DevAutoTools</title>
+  <meta name="description" content="Calculate Apify Store Pay-Per-Event revenue, Compute Unit (CU) costs, 80% creator share, net profit margin, and break-even runs per month.">
+  <meta name="keywords" content="apify pay per event calculator, apify actor pricing margin, compute unit cost calculator, mcp monetization apify">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/apify-ppe-margin-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="Apify Store Pay-Per-Event (PPE) Pricing &amp; Margin Calculator | DevAutoTools">
+  <meta property="og:description" content="Calculate Apify Store Pay-Per-Event revenue, Compute Unit (CU) costs, 80% creator share, net profit margin, and break-even runs per month.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/apify-ppe-margin-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Apify Store Pay-Per-Event (PPE) Pricing &amp; Margin Calculator | DevAutoTools">
+  <meta name="twitter:description" content="Calculate Apify Store Pay-Per-Event revenue, Compute Unit (CU) costs, 80% creator share, net profit margin, and break-even runs per month.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Apify Pay-Per-Event Margin Calculator",
+      "description": "Calculate Apify Store Pay-Per-Event revenue, Compute Unit (CU) costs, 80% creator share, net profit margin, and break-even runs per month.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/apify-ppe-margin-calculator/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does Apify Pay-Per-Event (PPE) payout work for Actor creators?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under standard Apify Store monetization, creators earn 80% of gross event revenue minus underlying platform compute costs for runs billed under PPE pricing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I maximize net margin on a Pay-Per-Event Actor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Minimize Compute Unit (CU) consumption by using lightweight HTTP/API calls or deterministic libraries (like PyMuPDF or pure Python/Node) instead of spinning up heavy headless browsers unnecessarily."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a healthy net margin target for micro-SaaS MCP Actors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aim for 65%–85% net margin after compute and platform share so low-volume tiers remain profitable even when users trigger small 1-item test runs."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #06b6d4">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-ai-mcp">AI, MCP &amp; RAG</a>
+    <span aria-hidden="true">/</span>
+    <span>Apify Pay-Per-Event Margin Calculator</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">AI, MCP &amp; RAG &middot; Store Economics</span>
+    <h1>Apify Pay-Per-Event Margin Calculator</h1>
+    <p>Model Apify Store Pay-Per-Event pricing, Compute Unit (CU) burn, 80% creator payout, and net monthly profit.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="apify-ppe-margin-calculator" aria-label="Apify Pay-Per-Event Margin Calculator interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Simulate Pay-Per-Event (PPE) monetization for Apify Actors and MCP tools. Compare unit margins across `$0.01`, `$0.03`, `$0.05`, and `$0.10` event tiers before publishing.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #06b6d4" aria-label="AI, MCP &amp; RAG Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">AI, MCP &amp; RAG — Production Toolkit</div>
+    <h2>Ship profitable MCP servers and deterministic AI data pipelines</h2>
+    <p>Launch faster with the MCP Launch Kit, extract structured PDF tables at $0.01/PDF, or integrate production NetOps APIs.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://pablian.gumroad.com/l/voenjr" target="_blank" rel="noopener noreferrer">Get MCP Launch Kit ($29)</a>
+    <a class="cta-btn" href="https://apify.com/pabloian92/pdf-table-extractor" target="_blank" rel="noopener noreferrer">Try PDF Table Extractor on Apify</a>
+    <a class="cta-btn" href="https://pablian.gumroad.com/l/loollg" target="_blank" rel="noopener noreferrer">NetOps API Pro ($19/mo)</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>How does Apify Pay-Per-Event (PPE) payout work for Actor creators?</h3>
+  <p>Under standard Apify Store monetization, creators earn 80% of gross event revenue minus underlying platform compute costs for runs billed under PPE pricing.</p>
+</article>
+<article class="faq-item">
+  <h3>How can I maximize net margin on a Pay-Per-Event Actor?</h3>
+  <p>Minimize Compute Unit (CU) consumption by using lightweight HTTP/API calls or deterministic libraries (like PyMuPDF or pure Python/Node) instead of spinning up heavy headless browsers unnecessarily.</p>
+</article>
+<article class="faq-item">
+  <h3>What is a healthy net margin target for micro-SaaS MCP Actors?</h3>
+  <p>Aim for 65%–85% net margin after compute and platform share so low-volume tiers remain profitable even when users trigger small 1-item test runs.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../mcp-server-json-manifest-validator/" style="--cluster-accent: #06b6d4">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Schema &amp; SSRF</span></div>
+    <h3>MCP server.json Manifest Validator</h3>
+    <p>Validate MCP server.json manifests for semver, transport config, JSON Schema tool definitions, and SSRF guardrails.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../pdf-table-batch-cost-estimator/" style="--cluster-accent: #06b6d4">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">PyMuPDF vs Vision</span></div>
+    <h3>PDF Table Batch Cost Estimator</h3>
+    <p>Compare deterministic PyMuPDF Pay-Per-Event ($0.01/PDF) against Vision LLM batch extraction across 1k–100k PDFs.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../ai-agent-unit-economics-calculator/" style="--cluster-accent: #06b6d4">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Multi-Step ROI</span></div>
+    <h3>AI Agent Unit Economics Calculator</h3>
+    <p>Model cost per resolved ticket/workflow across Frontier, Mid-Tier, Fast-Economy, and Local/NIM LLM tiers.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../rss-rag-freshness-planner/" style="--cluster-accent: #06b6d4">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Ingestion SLA</span></div>
+    <h3>RSS-to-RAG Freshness &amp; Dedupe Planner</h3>
+    <p>Calculate RSS polling schedules, deduplication token savings, freshness SLAs, and monthly PPE ingestion spend.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

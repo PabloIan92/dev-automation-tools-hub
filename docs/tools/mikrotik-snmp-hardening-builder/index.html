@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>MikroTik RouterOS SNMPv3 &amp; Community Hardening Script Builder | DevAutoTools</title>
+  <meta name="description" content="Generate MikroTik RouterOS SNMP hardening scripts to remove default public communities, restrict monitoring CIDRs, configure SNMPv3 AuthPriv, and block WAN UDP 161.">
+  <meta name="keywords" content="mikrotik snmp hardening, routeros disable public snmp, mikrotik snmpv3 authpriv, isp snmp security">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/mikrotik-snmp-hardening-builder/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="MikroTik RouterOS SNMPv3 &amp; Community Hardening Script Builder | DevAutoTools">
+  <meta property="og:description" content="Generate MikroTik RouterOS SNMP hardening scripts to remove default public communities, restrict monitoring CIDRs, configure SNMPv3 AuthPriv, and block WAN UDP 161.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/mikrotik-snmp-hardening-builder/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MikroTik RouterOS SNMPv3 &amp; Community Hardening Script Builder | DevAutoTools">
+  <meta name="twitter:description" content="Generate MikroTik RouterOS SNMP hardening scripts to remove default public communities, restrict monitoring CIDRs, configure SNMPv3 AuthPriv, and block WAN UDP 161.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "MikroTik SNMP Hardening Script Builder",
+      "description": "Generate MikroTik RouterOS SNMP hardening scripts to remove default public communities, restrict monitoring CIDRs, configure SNMPv3 AuthPriv, and block WAN UDP 161.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/mikrotik-snmp-hardening-builder/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is leaving the default 'public' SNMP community enabled risky on ISP routers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anyone able to reach UDP 161 can query full interface counters, customer subnets, and router metadata—and spoofed GetBulkRequests can turn the router into an amplification reflector."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between SNMPv3 AuthPriv and SNMPv2c?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SNMPv2c transmits community strings and responses in plaintext. SNMPv3 AuthPriv authenticates requests with SHA and encrypts payloads with AES, preventing eavesdropping and spoofing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should write-access ever be enabled on RouterOS SNMP communities?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep `write-access=no` unless a tightly isolated NMS strictly requires SNMP SET operations. Read-only monitoring covers 99% of ISP telemetry use cases safely."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #f97316">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-mikrotik">MikroTik NetOps</a>
+    <span aria-hidden="true">/</span>
+    <span>MikroTik SNMP Hardening Script Builder</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">MikroTik NetOps &middot; SNMPv3 / ACL</span>
+    <h1>MikroTik SNMP Hardening Script Builder</h1>
+    <p>Disable default &#x27;public&#x27; SNMP community, scope monitoring server CIDRs, and enforce SNMPv3 AuthPriv.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="mikrotik-snmp-hardening-builder" aria-label="MikroTik SNMP Hardening Script Builder interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Exposed SNMPv2c `public` communities leak full routing tables, interface names, and ARP caches—and can be abused for SNMP amplification. Lock SNMP to your NMS IP and prefer SNMPv3 AuthPriv.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #f97316" aria-label="MikroTik NetOps Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">MikroTik NetOps — Production Toolkit</div>
+    <h2>Audit MikroTik routers and ISP edges without manual CLI toil</h2>
+    <p>Automate continuous RouterOS security checks with our MCP ISP Network Auditor or subscribe to NetOps API Pro.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer">Run ISP Network Auditor on Apify</a>
+    <a class="cta-btn" href="https://pablian.gumroad.com/l/loollg" target="_blank" rel="noopener noreferrer">Subscribe to NetOps API Pro ($19/mo)</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>Why is leaving the default &#x27;public&#x27; SNMP community enabled risky on ISP routers?</h3>
+  <p>Anyone able to reach UDP 161 can query full interface counters, customer subnets, and router metadata—and spoofed GetBulkRequests can turn the router into an amplification reflector.</p>
+</article>
+<article class="faq-item">
+  <h3>What is the difference between SNMPv3 AuthPriv and SNMPv2c?</h3>
+  <p>SNMPv2c transmits community strings and responses in plaintext. SNMPv3 AuthPriv authenticates requests with SHA and encrypts payloads with AES, preventing eavesdropping and spoofing.</p>
+</article>
+<article class="faq-item">
+  <h3>Should write-access ever be enabled on RouterOS SNMP communities?</h3>
+  <p>Keep `write-access=no` unless a tightly isolated NMS strictly requires SNMP SET operations. Read-only monitoring covers 99% of ISP telemetry use cases safely.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../mikrotik-winbox-ssh-acl-generator/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Mgmt Lockdown</span></div>
+    <h3>MikroTik Winbox &amp; SSH Management ACL Generator</h3>
+    <p>Build MGMT_ALLOWED address-lists, /ip service restrictions, and safe-order Winbox/SSH firewall rules.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../mikrotik-wan-firewall-generator/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">RouterOS v6/v7</span></div>
+    <h3>MikroTik WAN Firewall Baseline Generator</h3>
+    <p>Generate Safe-Mode hardened /ip firewall filter rules with FastTrack, state tracking, and WAN drop defaults.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../mikrotik-dns-amplification-blocker/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Port 53 Drop</span></div>
+    <h3>MikroTik DNS Amplification Blocker</h3>
+    <p>Generate RouterOS rules to block open UDP/TCP port 53 resolver abuse from WAN while preserving LAN DNS.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../mikrotik-safe-mode-patch-checklist/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Zero-Lockout Ops</span></div>
+    <h3>MikroTik Safe-Mode Patch Pre-Flight Checklist</h3>
+    <p>Interactive 8-step RouterOS pre-flight, Safe Mode, and rollback verification checklist for remote maintenance.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

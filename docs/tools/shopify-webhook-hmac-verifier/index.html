@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>Shopify Webhook HMAC-SHA256 Base64 Verifier (Client-Side) | DevAutoTools</title>
+  <meta name="description" content="Test and debug X-Shopify-Hmac-Sha256 Base64 webhook signatures locally in your browser using Web Crypto HMAC-SHA256 without leaking app secrets.">
+  <meta name="keywords" content="shopify webhook hmac verifier, x-shopify-hmac-sha256 tester, shopify base64 hmac, shopify n8n webhook">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/shopify-webhook-hmac-verifier/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="Shopify Webhook HMAC-SHA256 Base64 Verifier (Client-Side) | DevAutoTools">
+  <meta property="og:description" content="Test and debug X-Shopify-Hmac-Sha256 Base64 webhook signatures locally in your browser using Web Crypto HMAC-SHA256 without leaking app secrets.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/shopify-webhook-hmac-verifier/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shopify Webhook HMAC-SHA256 Base64 Verifier (Client-Side) | DevAutoTools">
+  <meta name="twitter:description" content="Test and debug X-Shopify-Hmac-Sha256 Base64 webhook signatures locally in your browser using Web Crypto HMAC-SHA256 without leaking app secrets.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Shopify Webhook HMAC Verifier",
+      "description": "Test and debug X-Shopify-Hmac-Sha256 Base64 webhook signatures locally in your browser using Web Crypto HMAC-SHA256 without leaking app secrets.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/shopify-webhook-hmac-verifier/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which secret does Shopify use to sign webhooks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apps created in the Partner Dashboard sign webhooks with the App Client Secret. Admin-created webhooks use the shared secret shown in Settings > Notifications > Webhooks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Shopify use Base64 instead of hex for X-Shopify-Hmac-Sha256?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopify specifies Base64 encoding of the 32-byte SHA-256 HMAC output, resulting in a 44-character string ending in `=`. Comparing against hex encoding will always mismatch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if my endpoint takes longer than 5 seconds to respond to Shopify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopify times out after 5 seconds and retries up to 19 times over 48 hours; persistent failures cause Shopify to delete your webhook subscription. Always verify HMAC, enqueue to a DLQ, and return HTTP 200 immediately."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #f0a500">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-webhooks">Webhooks &amp; n8n</a>
+    <span aria-hidden="true">/</span>
+    <span>Shopify Webhook HMAC Verifier</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">Webhooks &amp; n8n &middot; Base64 HMAC</span>
+    <h1>Shopify Webhook HMAC Verifier</h1>
+    <p>Validate X-Shopify-Hmac-Sha256 Base64 digests locally against raw Shopify order and fulfillment payloads.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="shopify-webhook-hmac-verifier" aria-label="Shopify Webhook HMAC Verifier interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Shopify encodes the raw HMAC-SHA256 bytes as Base64 rather than hex. Use your Shopify App client secret (not the Admin API access token) and the unmodified raw request body.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #f0a500" aria-label="Webhooks &amp; n8n Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">Webhooks &amp; n8n — Production Toolkit</div>
+    <h2>Stop silently losing revenue to failed webhooks</h2>
+    <p>Deploy production Dead-Letter Queue protection for n8n &amp; webhook pipelines, or run automated endpoint reliability audits.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://pablian.gumroad.com/l/dtczmd" target="_blank" rel="noopener noreferrer">Get Webhook DLQ Shield ($99)</a>
+    <a class="cta-btn" href="https://apify.com/pabloian92/mcp-webhook-endpoint-auditor" target="_blank" rel="noopener noreferrer">Run Webhook Endpoint Auditor on Apify</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>Which secret does Shopify use to sign webhooks?</h3>
+  <p>Apps created in the Partner Dashboard sign webhooks with the App Client Secret. Admin-created webhooks use the shared secret shown in Settings &gt; Notifications &gt; Webhooks.</p>
+</article>
+<article class="faq-item">
+  <h3>Why does Shopify use Base64 instead of hex for X-Shopify-Hmac-Sha256?</h3>
+  <p>Shopify specifies Base64 encoding of the 32-byte SHA-256 HMAC output, resulting in a 44-character string ending in `=`. Comparing against hex encoding will always mismatch.</p>
+</article>
+<article class="faq-item">
+  <h3>What happens if my endpoint takes longer than 5 seconds to respond to Shopify?</h3>
+  <p>Shopify times out after 5 seconds and retries up to 19 times over 48 hours; persistent failures cause Shopify to delete your webhook subscription. Always verify HMAC, enqueue to a DLQ, and return HTTP 200 immediately.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../stripe-webhook-hmac-tester/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Web Crypto SHA-256</span></div>
+    <h3>Stripe Webhook HMAC Tester</h3>
+    <p>Verify Stripe-Signature (t=...,v1=...) headers against raw JSON payloads locally with zero network calls.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../github-webhook-signature-checker/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">sha256= Verifier</span></div>
+    <h3>GitHub Webhook Signature Checker</h3>
+    <p>Verify X-Hub-Signature-256 hex signatures for GitHub push, PR, and release webhooks with zero server calls.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../webhook-dlq-sizing-calculator/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Capacity &amp; ROI</span></div>
+    <h3>Webhook DLQ Sizing &amp; Revenue Risk Calculator</h3>
+    <p>Size Dead-Letter Queue storage, peak outage buffer depth, and dollar revenue-at-risk during downstream downtime.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../n8n-exponential-backoff-calculator/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Retry Planner</span></div>
+    <h3>n8n Exponential Backoff Calculator</h3>
+    <p>Compute retry schedules, jitter bands, total outage survival windows, and n8n Wait node backoff formulas.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

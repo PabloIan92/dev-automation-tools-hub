@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>GitHub Webhook X-Hub-Signature-256 Verifier (Offline) | DevAutoTools</title>
+  <meta name="description" content="Validate GitHub X-Hub-Signature-256 webhook headers against raw JSON payloads offline with Web Crypto HMAC-SHA256 and constant-time comparison.">
+  <meta name="keywords" content="github webhook signature checker, x-hub-signature-256 verifier, github hmac sha256, github actions webhook">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/github-webhook-signature-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="GitHub Webhook X-Hub-Signature-256 Verifier (Offline) | DevAutoTools">
+  <meta property="og:description" content="Validate GitHub X-Hub-Signature-256 webhook headers against raw JSON payloads offline with Web Crypto HMAC-SHA256 and constant-time comparison.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/github-webhook-signature-checker/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GitHub Webhook X-Hub-Signature-256 Verifier (Offline) | DevAutoTools">
+  <meta name="twitter:description" content="Validate GitHub X-Hub-Signature-256 webhook headers against raw JSON payloads offline with Web Crypto HMAC-SHA256 and constant-time comparison.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "GitHub Webhook Signature Checker",
+      "description": "Validate GitHub X-Hub-Signature-256 webhook headers against raw JSON payloads offline with Web Crypto HMAC-SHA256 and constant-time comparison.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/github-webhook-signature-checker/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I still support GitHub's X-Hub-Signature (SHA-1) header?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SHA-1 is deprecated for security reasons. Always validate `X-Hub-Signature-256` using HMAC-SHA256 and reject requests missing the `sha256=` prefix."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should backend code use crypto.timingSafeEqual for signature comparison?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard string equality (`===`) returns on the first mismatched byte, leaking timing side channels. Using constant-time comparison ensures attackers cannot infer signature bytes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this tool to test GitHub App and Organization webhooks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Repository, Organization, and GitHub App webhooks all use the exact same `sha256=<hex>` HMAC-SHA256 algorithm over the raw HTTP request payload."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #f0a500">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-webhooks">Webhooks &amp; n8n</a>
+    <span aria-hidden="true">/</span>
+    <span>GitHub Webhook Signature Checker</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">Webhooks &amp; n8n &middot; sha256= Verifier</span>
+    <h1>GitHub Webhook Signature Checker</h1>
+    <p>Verify X-Hub-Signature-256 hex signatures for GitHub push, PR, and release webhooks with zero server calls.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="github-webhook-signature-checker" aria-label="GitHub Webhook Signature Checker interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> GitHub prefixes the lowercase hex HMAC-SHA256 digest with `sha256=`. Always verify `X-Hub-Signature-256` instead of the deprecated SHA-1 `X-Hub-Signature` header.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #f0a500" aria-label="Webhooks &amp; n8n Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">Webhooks &amp; n8n — Production Toolkit</div>
+    <h2>Stop silently losing revenue to failed webhooks</h2>
+    <p>Deploy production Dead-Letter Queue protection for n8n &amp; webhook pipelines, or run automated endpoint reliability audits.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://pablian.gumroad.com/l/dtczmd" target="_blank" rel="noopener noreferrer">Get Webhook DLQ Shield ($99)</a>
+    <a class="cta-btn" href="https://apify.com/pabloian92/mcp-webhook-endpoint-auditor" target="_blank" rel="noopener noreferrer">Run Webhook Endpoint Auditor on Apify</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>Should I still support GitHub&#x27;s X-Hub-Signature (SHA-1) header?</h3>
+  <p>No. SHA-1 is deprecated for security reasons. Always validate `X-Hub-Signature-256` using HMAC-SHA256 and reject requests missing the `sha256=` prefix.</p>
+</article>
+<article class="faq-item">
+  <h3>Why should backend code use crypto.timingSafeEqual for signature comparison?</h3>
+  <p>Standard string equality (`===`) returns on the first mismatched byte, leaking timing side channels. Using constant-time comparison ensures attackers cannot infer signature bytes.</p>
+</article>
+<article class="faq-item">
+  <h3>Can I use this tool to test GitHub App and Organization webhooks?</h3>
+  <p>Yes. Repository, Organization, and GitHub App webhooks all use the exact same `sha256=&lt;hex&gt;` HMAC-SHA256 algorithm over the raw HTTP request payload.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../stripe-webhook-hmac-tester/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Web Crypto SHA-256</span></div>
+    <h3>Stripe Webhook HMAC Tester</h3>
+    <p>Verify Stripe-Signature (t=...,v1=...) headers against raw JSON payloads locally with zero network calls.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../shopify-webhook-hmac-verifier/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Base64 HMAC</span></div>
+    <h3>Shopify Webhook HMAC Verifier</h3>
+    <p>Validate X-Shopify-Hmac-Sha256 Base64 digests locally against raw Shopify order and fulfillment payloads.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../idempotency-key-sha256-generator/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Deduplication</span></div>
+    <h3>Idempotency Key SHA-256 Generator</h3>
+    <p>Generate deterministic SHA-256 idempotency keys from canonicalized JSON payloads with Postgres &amp; Redis commands.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../n8n-exponential-backoff-calculator/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Retry Planner</span></div>
+    <h3>n8n Exponential Backoff Calculator</h3>
+    <p>Compute retry schedules, jitter bands, total outage survival windows, and n8n Wait node backoff formulas.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>MikroTik Open DNS Resolver &amp; Port 53 Amplification Blocker | DevAutoTools</title>
+  <meta name="description" content="Generate MikroTik RouterOS /ip firewall filter rules to block WAN UDP/TCP port 53 DNS amplification attacks while keeping internal LAN DNS working.">
+  <meta name="keywords" content="mikrotik dns amplification blocker, routeros block port 53 wan, mikrotik open dns resolver fix, isp ddos mitigation">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/mikrotik-dns-amplification-blocker/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="MikroTik Open DNS Resolver &amp; Port 53 Amplification Blocker | DevAutoTools">
+  <meta property="og:description" content="Generate MikroTik RouterOS /ip firewall filter rules to block WAN UDP/TCP port 53 DNS amplification attacks while keeping internal LAN DNS working.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/mikrotik-dns-amplification-blocker/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MikroTik Open DNS Resolver &amp; Port 53 Amplification Blocker | DevAutoTools">
+  <meta name="twitter:description" content="Generate MikroTik RouterOS /ip firewall filter rules to block WAN UDP/TCP port 53 DNS amplification attacks while keeping internal LAN DNS working.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "MikroTik DNS Amplification Blocker",
+      "description": "Generate MikroTik RouterOS /ip firewall filter rules to block WAN UDP/TCP port 53 DNS amplification attacks while keeping internal LAN DNS working.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/mikrotik-dns-amplification-blocker/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do MikroTik routers become open DNS resolvers by default when caching is enabled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enabling `/ip dns set allow-remote-requests=yes` opens UDP/TCP port 53 on ALL interfaces—including WAN—unless an input firewall rule explicitly drops port 53 arriving on WAN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I block both UDP 53 and TCP 53 from WAN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. UDP 53 drives volumetric amplification floods, while TCP 53 allows zone transfers and fallback queries. Dropping both on `in-interface-list=WAN` closes the exposure completely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will blocking port 53 on WAN input break DNS resolution for my LAN clients?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Outbound DNS queries initiated by the router return as `established,related` connections and are permitted by the top stateful rule, while LAN clients reach the router over the LAN interface."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #f97316">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-mikrotik">MikroTik NetOps</a>
+    <span aria-hidden="true">/</span>
+    <span>MikroTik DNS Amplification Blocker</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">MikroTik NetOps &middot; Port 53 Drop</span>
+    <h1>MikroTik DNS Amplification Blocker</h1>
+    <p>Generate RouterOS rules to block open UDP/TCP port 53 resolver abuse from WAN while preserving LAN DNS.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="mikrotik-dns-amplification-blocker" aria-label="MikroTik DNS Amplification Blocker interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Open DNS resolvers on MikroTik WAN interfaces are abused in 50x–70x UDP amplification DDoS attacks and saturate ISP uplinks. Apply these rules above any permissive WAN accept rules.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #f97316" aria-label="MikroTik NetOps Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">MikroTik NetOps — Production Toolkit</div>
+    <h2>Audit MikroTik routers and ISP edges without manual CLI toil</h2>
+    <p>Automate continuous RouterOS security checks with our MCP ISP Network Auditor or subscribe to NetOps API Pro.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer">Run ISP Network Auditor on Apify</a>
+    <a class="cta-btn" href="https://pablian.gumroad.com/l/loollg" target="_blank" rel="noopener noreferrer">Subscribe to NetOps API Pro ($19/mo)</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>Why do MikroTik routers become open DNS resolvers by default when caching is enabled?</h3>
+  <p>Enabling `/ip dns set allow-remote-requests=yes` opens UDP/TCP port 53 on ALL interfaces—including WAN—unless an input firewall rule explicitly drops port 53 arriving on WAN.</p>
+</article>
+<article class="faq-item">
+  <h3>Should I block both UDP 53 and TCP 53 from WAN?</h3>
+  <p>Yes. UDP 53 drives volumetric amplification floods, while TCP 53 allows zone transfers and fallback queries. Dropping both on `in-interface-list=WAN` closes the exposure completely.</p>
+</article>
+<article class="faq-item">
+  <h3>Will blocking port 53 on WAN input break DNS resolution for my LAN clients?</h3>
+  <p>No. Outbound DNS queries initiated by the router return as `established,related` connections and are permitted by the top stateful rule, while LAN clients reach the router over the LAN interface.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../mikrotik-wan-firewall-generator/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">RouterOS v6/v7</span></div>
+    <h3>MikroTik WAN Firewall Baseline Generator</h3>
+    <p>Generate Safe-Mode hardened /ip firewall filter rules with FastTrack, state tracking, and WAN drop defaults.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../mikrotik-winbox-ssh-acl-generator/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Mgmt Lockdown</span></div>
+    <h3>MikroTik Winbox &amp; SSH Management ACL Generator</h3>
+    <p>Build MGMT_ALLOWED address-lists, /ip service restrictions, and safe-order Winbox/SSH firewall rules.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../mikrotik-snmp-hardening-builder/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">SNMPv3 / ACL</span></div>
+    <h3>MikroTik SNMP Hardening Script Builder</h3>
+    <p>Disable default &#x27;public&#x27; SNMP community, scope monitoring server CIDRs, and enforce SNMPv3 AuthPriv.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../mikrotik-safe-mode-patch-checklist/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Zero-Lockout Ops</span></div>
+    <h3>MikroTik Safe-Mode Patch Pre-Flight Checklist</h3>
+    <p>Interactive 8-step RouterOS pre-flight, Safe Mode, and rollback verification checklist for remote maintenance.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

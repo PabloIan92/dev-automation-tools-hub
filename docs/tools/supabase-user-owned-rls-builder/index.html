@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>Supabase User-Owned Row Level Security (auth.uid) SQL Builder | DevAutoTools</title>
+  <meta name="description" content="Generate Supabase PostgreSQL CRUD RLS policies scoped to auth.uid() = user_id with soft-delete filtering, public-read toggles, and owner column indexes.">
+  <meta name="keywords" content="supabase auth.uid rls generator, user owned row level security, supabase crud policies sql, postgres rls builder">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/supabase-user-owned-rls-builder/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="Supabase User-Owned Row Level Security (auth.uid) SQL Builder | DevAutoTools">
+  <meta property="og:description" content="Generate Supabase PostgreSQL CRUD RLS policies scoped to auth.uid() = user_id with soft-delete filtering, public-read toggles, and owner column indexes.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/supabase-user-owned-rls-builder/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Supabase User-Owned Row Level Security (auth.uid) SQL Builder | DevAutoTools">
+  <meta name="twitter:description" content="Generate Supabase PostgreSQL CRUD RLS policies scoped to auth.uid() = user_id with soft-delete filtering, public-read toggles, and owner column indexes.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Supabase User-Owned RLS Builder",
+      "description": "Generate Supabase PostgreSQL CRUD RLS policies scoped to auth.uid() = user_id with soft-delete filtering, public-read toggles, and owner column indexes.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/supabase-user-owned-rls-builder/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why avoid FOR ALL policies when public read or soft deletes are enabled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Splitting policies into explicit `SELECT`, `INSERT`, `UPDATE`, and `DELETE` blocks avoids accidental privilege escalation where a permissive read rule unintentionally authorizes writes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should policies specify TO authenticated explicitly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Adding `TO authenticated` lets PostgreSQL skip policy evaluation entirely for anonymous (`anon`) requests and makes intent crystal clear during security audits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I enable RLS on a table without creating any policies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PostgreSQL defaults to deny-all for non-owner roles (`anon` and `authenticated`). Only table owners and `BYPASSRLS` roles (like `service_role`) can access rows until explicit policies are created."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #10b981">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-supabase">Supabase RLS</a>
+    <span aria-hidden="true">/</span>
+    <span>Supabase User-Owned RLS Builder</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">Supabase RLS &middot; CRUD Policies</span>
+    <h1>Supabase User-Owned RLS Builder</h1>
+    <p>Build auth.uid() = user_id SELECT, INSERT, UPDATE, and DELETE policies with optional soft-delete and public-read modes.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="supabase-user-owned-rls-builder" aria-label="Supabase User-Owned RLS Builder interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Use this builder for B2C tables (profiles, notes, API keys, user settings) where each row belongs directly to a single authenticated user UUID.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #10b981" aria-label="Supabase RLS Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">Supabase RLS — Production Toolkit</div>
+    <h2>Lock down Supabase RLS across every table and bucket</h2>
+    <p>Ship battle-tested RLS migration packs with automated CI verification, or scan live PostgREST schemas via MCP.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://pablian.gumroad.com/l/scdaox" target="_blank" rel="noopener noreferrer">Get Supabase RLS Pro ($49)</a>
+    <a class="cta-btn" href="https://apify.com/pabloian92/mcp-supabase-rls-auditor" target="_blank" rel="noopener noreferrer">Run Supabase RLS Auditor on Apify</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>Why avoid FOR ALL policies when public read or soft deletes are enabled?</h3>
+  <p>Splitting policies into explicit `SELECT`, `INSERT`, `UPDATE`, and `DELETE` blocks avoids accidental privilege escalation where a permissive read rule unintentionally authorizes writes.</p>
+</article>
+<article class="faq-item">
+  <h3>Should policies specify TO authenticated explicitly?</h3>
+  <p>Yes. Adding `TO authenticated` lets PostgreSQL skip policy evaluation entirely for anonymous (`anon`) requests and makes intent crystal clear during security audits.</p>
+</article>
+<article class="faq-item">
+  <h3>What happens if I enable RLS on a table without creating any policies?</h3>
+  <p>PostgreSQL defaults to deny-all for non-owner roles (`anon` and `authenticated`). Only table owners and `BYPASSRLS` roles (like `service_role`) can access rows until explicit policies are created.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../supabase-multitenant-org-rls-generator/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">SQL Generator</span></div>
+    <h3>Supabase Multi-Tenant Org RLS Generator</h3>
+    <p>Generate production ENABLE ROW LEVEL SECURITY + org_id membership USING/WITH CHECK SQL with covering indexes.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../supabase-storage-bucket-rls-generator/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">storage.objects</span></div>
+    <h3>Supabase Storage Bucket RLS Generator</h3>
+    <p>Create folder-scoped storage.objects RLS SQL policies for private user uploads, org folders, or public assets.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../postgres-rls-bypass-checklist/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Audit Scorer</span></div>
+    <h3>PostgreSQL RLS Bypass &amp; Hardening Checklist</h3>
+    <p>Interactive 10-point RLS security audit that scores your posture and generates targeted SQL remediation scripts.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../supabase-anon-exposure-estimator/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Risk Model</span></div>
+    <h3>Supabase Anon Exposure &amp; Blast-Radius Estimator</h3>
+    <p>Quantify PostgREST anon key blast radius, policy coverage ratio, and generate immediate lockdown discovery SQL.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

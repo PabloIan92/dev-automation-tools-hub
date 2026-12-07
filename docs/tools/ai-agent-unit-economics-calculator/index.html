@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>AI Agent Unit Economics &amp; Multi-Step LLM ROI Calculator | DevAutoTools</title>
+  <meta name="description" content="Calculate AI agent cost per resolved workflow across multi-step tool calls, prompt caching ratios, LLM pricing tiers, and human labor ROI.">
+  <meta name="keywords" content="ai agent unit economics, llm workflow cost calculator, multi step agent roi, prompt caching savings">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/ai-agent-unit-economics-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="AI Agent Unit Economics &amp; Multi-Step LLM ROI Calculator | DevAutoTools">
+  <meta property="og:description" content="Calculate AI agent cost per resolved workflow across multi-step tool calls, prompt caching ratios, LLM pricing tiers, and human labor ROI.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/ai-agent-unit-economics-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI Agent Unit Economics &amp; Multi-Step LLM ROI Calculator | DevAutoTools">
+  <meta name="twitter:description" content="Calculate AI agent cost per resolved workflow across multi-step tool calls, prompt caching ratios, LLM pricing tiers, and human labor ROI.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AI Agent Unit Economics Calculator",
+      "description": "Calculate AI agent cost per resolved workflow across multi-step tool calls, prompt caching ratios, LLM pricing tiers, and human labor ROI.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/ai-agent-unit-economics-calculator/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do multi-step AI agents cost far more than single-turn chat completions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each tool-call iteration re-sends the system prompt, tool schemas, and accumulated conversation history, causing input token volume to grow quadratically unless pruned or cached."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much can prompt caching reduce agent unit costs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With stable system prompts and tool definitions, 60%–80% input cache hit ratios commonly cut total input token spend by 45%–70% on supported LLM providers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why factor in Automation Resolution Rate when calculating cost per resolved task?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If an agent resolves 75% of tickets and escalates 25% to humans, the true cost per resolved ticket must absorb the token spend of failed/escalated attempts as well."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #06b6d4">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-ai-mcp">AI, MCP &amp; RAG</a>
+    <span aria-hidden="true">/</span>
+    <span>AI Agent Unit Economics Calculator</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">AI, MCP &amp; RAG &middot; Multi-Step ROI</span>
+    <h1>AI Agent Unit Economics Calculator</h1>
+    <p>Model cost per resolved ticket/workflow across Frontier, Mid-Tier, Fast-Economy, and Local/NIM LLM tiers.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="ai-agent-unit-economics-calculator" aria-label="AI Agent Unit Economics Calculator interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Multi-step agents compound prompt tokens on every tool-call turn. Model prompt cache hit rates and compare side-by-side economics across Frontier, Mid-Tier, Economy, and Zero-Token tiers.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #06b6d4" aria-label="AI, MCP &amp; RAG Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">AI, MCP &amp; RAG — Production Toolkit</div>
+    <h2>Ship profitable MCP servers and deterministic AI data pipelines</h2>
+    <p>Launch faster with the MCP Launch Kit, extract structured PDF tables at $0.01/PDF, or integrate production NetOps APIs.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://pablian.gumroad.com/l/voenjr" target="_blank" rel="noopener noreferrer">Get MCP Launch Kit ($29)</a>
+    <a class="cta-btn" href="https://apify.com/pabloian92/pdf-table-extractor" target="_blank" rel="noopener noreferrer">Try PDF Table Extractor on Apify</a>
+    <a class="cta-btn" href="https://pablian.gumroad.com/l/loollg" target="_blank" rel="noopener noreferrer">NetOps API Pro ($19/mo)</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>Why do multi-step AI agents cost far more than single-turn chat completions?</h3>
+  <p>Each tool-call iteration re-sends the system prompt, tool schemas, and accumulated conversation history, causing input token volume to grow quadratically unless pruned or cached.</p>
+</article>
+<article class="faq-item">
+  <h3>How much can prompt caching reduce agent unit costs?</h3>
+  <p>With stable system prompts and tool definitions, 60%–80% input cache hit ratios commonly cut total input token spend by 45%–70% on supported LLM providers.</p>
+</article>
+<article class="faq-item">
+  <h3>Why factor in Automation Resolution Rate when calculating cost per resolved task?</h3>
+  <p>If an agent resolves 75% of tickets and escalates 25% to humans, the true cost per resolved ticket must absorb the token spend of failed/escalated attempts as well.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../rag-chunk-token-cost-calculator/" style="--cluster-accent: #06b6d4">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Token FinOps</span></div>
+    <h3>RAG Chunk &amp; Token Cost Calculator</h3>
+    <p>Estimate corpus chunks, overlap overhead, embedding cost, vector RAM footprint, and monthly RAG query spend.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../apify-ppe-margin-calculator/" style="--cluster-accent: #06b6d4">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Store Economics</span></div>
+    <h3>Apify Pay-Per-Event Margin Calculator</h3>
+    <p>Model Apify Store Pay-Per-Event pricing, Compute Unit (CU) burn, 80% creator payout, and net monthly profit.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../mcp-server-json-manifest-validator/" style="--cluster-accent: #06b6d4">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Schema &amp; SSRF</span></div>
+    <h3>MCP server.json Manifest Validator</h3>
+    <p>Validate MCP server.json manifests for semver, transport config, JSON Schema tool definitions, and SSRF guardrails.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../pdf-table-batch-cost-estimator/" style="--cluster-accent: #06b6d4">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">PyMuPDF vs Vision</span></div>
+    <h3>PDF Table Batch Cost Estimator</h3>
+    <p>Compare deterministic PyMuPDF Pay-Per-Event ($0.01/PDF) against Vision LLM batch extraction across 1k–100k PDFs.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

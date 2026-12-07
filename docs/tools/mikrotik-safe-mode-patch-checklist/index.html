@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>MikroTik Safe-Mode &amp; Remote Maintenance Pre-Flight Checklist | DevAutoTools</title>
+  <meta name="description" content="Run an interactive 8-step MikroTik RouterOS Safe-Mode pre-flight checklist with backup CLI commands and instant rollback steps before touching live ISP routers.">
+  <meta name="keywords" content="mikrotik safe mode checklist, routeros maintenance preflight, prevent mikrotik lockout, routeros backup rollback">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/mikrotik-safe-mode-patch-checklist/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="MikroTik Safe-Mode &amp; Remote Maintenance Pre-Flight Checklist | DevAutoTools">
+  <meta property="og:description" content="Run an interactive 8-step MikroTik RouterOS Safe-Mode pre-flight checklist with backup CLI commands and instant rollback steps before touching live ISP routers.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/mikrotik-safe-mode-patch-checklist/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MikroTik Safe-Mode &amp; Remote Maintenance Pre-Flight Checklist | DevAutoTools">
+  <meta name="twitter:description" content="Run an interactive 8-step MikroTik RouterOS Safe-Mode pre-flight checklist with backup CLI commands and instant rollback steps before touching live ISP routers.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "MikroTik Safe-Mode Patch Pre-Flight Checklist",
+      "description": "Run an interactive 8-step MikroTik RouterOS Safe-Mode pre-flight checklist with backup CLI commands and instant rollback steps before touching live ISP routers.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/mikrotik-safe-mode-patch-checklist/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between /export and /system backup save on MikroTik?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`/export` creates a human-readable `.rsc` script portable across hardware models and RouterOS versions, whereas `.backup` is a binary snapshot intended only for restoring the exact same device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many changes can MikroTik Safe Mode buffer before committing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RouterOS Safe Mode buffers up to 100 undo actions. For large scripts exceeding 100 commands, apply changes in smaller staged batches or use a scheduled reboot watchdog script."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why test a second SSH or Winbox login before exiting Safe Mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your existing session stays alive under the `established,related` rule even if you accidentally broke new incoming connections. Opening a fresh second session proves new logins still succeed."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #f97316">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-mikrotik">MikroTik NetOps</a>
+    <span aria-hidden="true">/</span>
+    <span>MikroTik Safe-Mode Patch Pre-Flight Checklist</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">MikroTik NetOps &middot; Zero-Lockout Ops</span>
+    <h1>MikroTik Safe-Mode Patch Pre-Flight Checklist</h1>
+    <p>Interactive 8-step RouterOS pre-flight, Safe Mode, and rollback verification checklist for remote maintenance.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="mikrotik-safe-mode-patch-checklist" aria-label="MikroTik Safe-Mode Patch Pre-Flight Checklist interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Complete every pre-flight item before modifying firewall, routing, VLAN, or bridge settings on a remote MikroTik device to eliminate truck rolls and accidental lockouts.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #f97316" aria-label="MikroTik NetOps Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">MikroTik NetOps — Production Toolkit</div>
+    <h2>Audit MikroTik routers and ISP edges without manual CLI toil</h2>
+    <p>Automate continuous RouterOS security checks with our MCP ISP Network Auditor or subscribe to NetOps API Pro.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer">Run ISP Network Auditor on Apify</a>
+    <a class="cta-btn" href="https://pablian.gumroad.com/l/loollg" target="_blank" rel="noopener noreferrer">Subscribe to NetOps API Pro ($19/mo)</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>What is the difference between /export and /system backup save on MikroTik?</h3>
+  <p>`/export` creates a human-readable `.rsc` script portable across hardware models and RouterOS versions, whereas `.backup` is a binary snapshot intended only for restoring the exact same device.</p>
+</article>
+<article class="faq-item">
+  <h3>How many changes can MikroTik Safe Mode buffer before committing?</h3>
+  <p>RouterOS Safe Mode buffers up to 100 undo actions. For large scripts exceeding 100 commands, apply changes in smaller staged batches or use a scheduled reboot watchdog script.</p>
+</article>
+<article class="faq-item">
+  <h3>Why test a second SSH or Winbox login before exiting Safe Mode?</h3>
+  <p>Your existing session stays alive under the `established,related` rule even if you accidentally broke new incoming connections. Opening a fresh second session proves new logins still succeed.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../mikrotik-wan-firewall-generator/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">RouterOS v6/v7</span></div>
+    <h3>MikroTik WAN Firewall Baseline Generator</h3>
+    <p>Generate Safe-Mode hardened /ip firewall filter rules with FastTrack, state tracking, and WAN drop defaults.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../mikrotik-winbox-ssh-acl-generator/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Mgmt Lockdown</span></div>
+    <h3>MikroTik Winbox &amp; SSH Management ACL Generator</h3>
+    <p>Build MGMT_ALLOWED address-lists, /ip service restrictions, and safe-order Winbox/SSH firewall rules.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../isp-downtime-sla-cost-calculator/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">99.9% vs 99.99%</span></div>
+    <h3>ISP Downtime &amp; SLA Cost Calculator</h3>
+    <p>Compare 99.9% vs 99.99% SLA outage minutes, support call spikes, SLA credits, and annual subscriber churn cost.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../mikrotik-dns-amplification-blocker/" style="--cluster-accent: #f97316">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Port 53 Drop</span></div>
+    <h3>MikroTik DNS Amplification Blocker</h3>
+    <p>Generate RouterOS rules to block open UDP/TCP port 53 resolver abuse from WAN while preserving LAN DNS.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

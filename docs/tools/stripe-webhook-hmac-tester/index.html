@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>Stripe Webhook HMAC-SHA256 Signature Tester (Browser-Only) | DevAutoTools</title>
+  <meta name="description" content="Verify Stripe-Signature headers (t=...,v1=...) against raw webhook payloads using local Web Crypto HMAC-SHA256 with timestamp tolerance checks.">
+  <meta name="keywords" content="stripe webhook signature verifier, stripe hmac sha256 tester, stripe-signature v1 debugger, webhook security">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/stripe-webhook-hmac-tester/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="Stripe Webhook HMAC-SHA256 Signature Tester (Browser-Only) | DevAutoTools">
+  <meta property="og:description" content="Verify Stripe-Signature headers (t=...,v1=...) against raw webhook payloads using local Web Crypto HMAC-SHA256 with timestamp tolerance checks.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/stripe-webhook-hmac-tester/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Stripe Webhook HMAC-SHA256 Signature Tester (Browser-Only) | DevAutoTools">
+  <meta name="twitter:description" content="Verify Stripe-Signature headers (t=...,v1=...) against raw webhook payloads using local Web Crypto HMAC-SHA256 with timestamp tolerance checks.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Stripe Webhook HMAC Tester",
+      "description": "Verify Stripe-Signature headers (t=...,v1=...) against raw webhook payloads using local Web Crypto HMAC-SHA256 with timestamp tolerance checks.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/stripe-webhook-hmac-tester/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my Stripe webhook HMAC verification fail even with the right whsec_ secret?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common cause is passing a re-serialized JSON object instead of the exact raw HTTP body bytes. Middleware like express.json() alters key order or whitespace, breaking the HMAC digest over `${timestamp}.${rawBody}`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Stripe's timestamp tolerance protect against replay attacks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stripe signs the Unix timestamp `t` alongside the raw payload. Rejecting signatures older than 300 seconds prevents an attacker from re-sending a captured valid webhook request hours later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tester send my whsec_ signing secret to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This page enforces a strict Content-Security-Policy with `connect-src 'none'`. Every HMAC-SHA256 digest is computed locally inside your browser using the Web Crypto API."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #f0a500">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-webhooks">Webhooks &amp; n8n</a>
+    <span aria-hidden="true">/</span>
+    <span>Stripe Webhook HMAC Tester</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">Webhooks &amp; n8n &middot; Web Crypto SHA-256</span>
+    <h1>Stripe Webhook HMAC Tester</h1>
+    <p>Verify Stripe-Signature (t=...,v1=...) headers against raw JSON payloads locally with zero network calls.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="stripe-webhook-hmac-tester" aria-label="Stripe Webhook HMAC Tester interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Paste the exact raw request body bytes (before JSON.parse re-serialization) along with your whsec_ signing secret. All HMAC calculations run locally via window.crypto.subtle.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #f0a500" aria-label="Webhooks &amp; n8n Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">Webhooks &amp; n8n — Production Toolkit</div>
+    <h2>Stop silently losing revenue to failed webhooks</h2>
+    <p>Deploy production Dead-Letter Queue protection for n8n &amp; webhook pipelines, or run automated endpoint reliability audits.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://pablian.gumroad.com/l/dtczmd" target="_blank" rel="noopener noreferrer">Get Webhook DLQ Shield ($99)</a>
+    <a class="cta-btn" href="https://apify.com/pabloian92/mcp-webhook-endpoint-auditor" target="_blank" rel="noopener noreferrer">Run Webhook Endpoint Auditor on Apify</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>Why does my Stripe webhook HMAC verification fail even with the right whsec_ secret?</h3>
+  <p>The most common cause is passing a re-serialized JSON object instead of the exact raw HTTP body bytes. Middleware like express.json() alters key order or whitespace, breaking the HMAC digest over `${timestamp}.${rawBody}`.</p>
+</article>
+<article class="faq-item">
+  <h3>How does Stripe&#x27;s timestamp tolerance protect against replay attacks?</h3>
+  <p>Stripe signs the Unix timestamp `t` alongside the raw payload. Rejecting signatures older than 300 seconds prevents an attacker from re-sending a captured valid webhook request hours later.</p>
+</article>
+<article class="faq-item">
+  <h3>Does this tester send my whsec_ signing secret to any server?</h3>
+  <p>No. This page enforces a strict Content-Security-Policy with `connect-src &#x27;none&#x27;`. Every HMAC-SHA256 digest is computed locally inside your browser using the Web Crypto API.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../shopify-webhook-hmac-verifier/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Base64 HMAC</span></div>
+    <h3>Shopify Webhook HMAC Verifier</h3>
+    <p>Validate X-Shopify-Hmac-Sha256 Base64 digests locally against raw Shopify order and fulfillment payloads.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../github-webhook-signature-checker/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">sha256= Verifier</span></div>
+    <h3>GitHub Webhook Signature Checker</h3>
+    <p>Verify X-Hub-Signature-256 hex signatures for GitHub push, PR, and release webhooks with zero server calls.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../idempotency-key-sha256-generator/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Deduplication</span></div>
+    <h3>Idempotency Key SHA-256 Generator</h3>
+    <p>Generate deterministic SHA-256 idempotency keys from canonicalized JSON payloads with Postgres &amp; Redis commands.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../webhook-dlq-sizing-calculator/" style="--cluster-accent: #f0a500">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Capacity &amp; ROI</span></div>
+    <h3>Webhook DLQ Sizing &amp; Revenue Risk Calculator</h3>
+    <p>Size Dead-Letter Queue storage, peak outage buffer depth, and dollar revenue-at-risk during downstream downtime.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

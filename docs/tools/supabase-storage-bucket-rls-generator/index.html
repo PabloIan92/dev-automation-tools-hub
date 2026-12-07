@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>Supabase Storage Bucket RLS Policy Generator (storage.objects) | DevAutoTools</title>
+  <meta name="description" content="Generate Supabase storage.objects RLS SQL policies using storage.foldername(name) for user-isolated uploads, org folders, and public-read buckets.">
+  <meta name="keywords" content="supabase storage rls generator, storage.objects policy sql, supabase bucket security, storage.foldername rls">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/supabase-storage-bucket-rls-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="Supabase Storage Bucket RLS Policy Generator (storage.objects) | DevAutoTools">
+  <meta property="og:description" content="Generate Supabase storage.objects RLS SQL policies using storage.foldername(name) for user-isolated uploads, org folders, and public-read buckets.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/supabase-storage-bucket-rls-generator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Supabase Storage Bucket RLS Policy Generator (storage.objects) | DevAutoTools">
+  <meta name="twitter:description" content="Generate Supabase storage.objects RLS SQL policies using storage.foldername(name) for user-isolated uploads, org folders, and public-read buckets.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Supabase Storage Bucket RLS Generator",
+      "description": "Generate Supabase storage.objects RLS SQL policies using storage.foldername(name) for user-isolated uploads, org folders, and public-read buckets.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/supabase-storage-bucket-rls-generator/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does marking a Supabase Storage bucket as Private automatically block uploads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Private buckets require signed URLs or authenticated headers to download, but access control is still enforced via `storage.objects` RLS policies for `SELECT`, `INSERT`, `UPDATE`, and `DELETE`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does (storage.foldername(name))[1] prevent cross-user file access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PostgreSQL arrays are 1-indexed, so `(storage.foldername(name))[1]` extracts the top-level folder segment from a path like `<user_uuid>/invoice.pdf` and enforces exact equality with `(SELECT auth.uid())::text`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do upsert uploads fail if I only create an INSERT policy on storage.objects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Supabase Storage `upsert: true` checks both `INSERT` and `UPDATE` (plus `SELECT` to detect existing objects). Include `SELECT` and `UPDATE` policies scoped to the same folder prefix."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #10b981">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-supabase">Supabase RLS</a>
+    <span aria-hidden="true">/</span>
+    <span>Supabase Storage Bucket RLS Generator</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">Supabase RLS &middot; storage.objects</span>
+    <h1>Supabase Storage Bucket RLS Generator</h1>
+    <p>Create folder-scoped storage.objects RLS SQL policies for private user uploads, org folders, or public assets.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="supabase-storage-bucket-rls-generator" aria-label="Supabase Storage Bucket RLS Generator interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Supabase Storage stores object metadata in `storage.objects`. Always scope every policy to `bucket_id = &#x27;&lt;your-bucket&gt;&#x27;` and enforce path-prefix ownership via `(storage.foldername(name))[1]`.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #10b981" aria-label="Supabase RLS Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">Supabase RLS — Production Toolkit</div>
+    <h2>Lock down Supabase RLS across every table and bucket</h2>
+    <p>Ship battle-tested RLS migration packs with automated CI verification, or scan live PostgREST schemas via MCP.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://pablian.gumroad.com/l/scdaox" target="_blank" rel="noopener noreferrer">Get Supabase RLS Pro ($49)</a>
+    <a class="cta-btn" href="https://apify.com/pabloian92/mcp-supabase-rls-auditor" target="_blank" rel="noopener noreferrer">Run Supabase RLS Auditor on Apify</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>Does marking a Supabase Storage bucket as Private automatically block uploads?</h3>
+  <p>Private buckets require signed URLs or authenticated headers to download, but access control is still enforced via `storage.objects` RLS policies for `SELECT`, `INSERT`, `UPDATE`, and `DELETE`.</p>
+</article>
+<article class="faq-item">
+  <h3>How does (storage.foldername(name))[1] prevent cross-user file access?</h3>
+  <p>PostgreSQL arrays are 1-indexed, so `(storage.foldername(name))[1]` extracts the top-level folder segment from a path like `&lt;user_uuid&gt;/invoice.pdf` and enforces exact equality with `(SELECT auth.uid())::text`.</p>
+</article>
+<article class="faq-item">
+  <h3>Why do upsert uploads fail if I only create an INSERT policy on storage.objects?</h3>
+  <p>Supabase Storage `upsert: true` checks both `INSERT` and `UPDATE` (plus `SELECT` to detect existing objects). Include `SELECT` and `UPDATE` policies scoped to the same folder prefix.</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../supabase-user-owned-rls-builder/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">CRUD Policies</span></div>
+    <h3>Supabase User-Owned RLS Builder</h3>
+    <p>Build auth.uid() = user_id SELECT, INSERT, UPDATE, and DELETE policies with optional soft-delete and public-read modes.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../supabase-multitenant-org-rls-generator/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">SQL Generator</span></div>
+    <h3>Supabase Multi-Tenant Org RLS Generator</h3>
+    <p>Generate production ENABLE ROW LEVEL SECURITY + org_id membership USING/WITH CHECK SQL with covering indexes.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../supabase-jwt-claim-rls-builder/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">RBAC / Claims</span></div>
+    <h3>Supabase JWT Claim RLS Builder</h3>
+    <p>Generate secure app_metadata and custom JWT claim RLS SQL while flagging insecure user_metadata patterns.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../postgres-rls-bypass-checklist/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Audit Scorer</span></div>
+    <h3>PostgreSQL RLS Bypass &amp; Hardening Checklist</h3>
+    <p>Interactive 10-point RLS security audit that scores your posture and generates targeted SQL remediation scripts.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:;">
+  <title>PostgreSQL &amp; Supabase RLS Bypass Audit Checklist + SQL Fixes | DevAutoTools</title>
+  <meta name="description" content="Audit PostgreSQL and Supabase Row Level Security for SECURITY DEFINER, view bypasses, anon grants, and missing WITH CHECK clauses with auto-generated SQL fixes.">
+  <meta name="keywords" content="postgres rls bypass checklist, security definer rls vulnerability, security_invoker view postgres, supabase security audit">
+  <link rel="canonical" href="https://pabloian92.github.io/dev-automation-tools-hub/tools/postgres-rls-bypass-checklist/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevOps &amp; Automation Micro-Tools">
+  <meta property="og:title" content="PostgreSQL &amp; Supabase RLS Bypass Audit Checklist + SQL Fixes | DevAutoTools">
+  <meta property="og:description" content="Audit PostgreSQL and Supabase Row Level Security for SECURITY DEFINER, view bypasses, anon grants, and missing WITH CHECK clauses with auto-generated SQL fixes.">
+  <meta property="og:url" content="https://pabloian92.github.io/dev-automation-tools-hub/tools/postgres-rls-bypass-checklist/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PostgreSQL &amp; Supabase RLS Bypass Audit Checklist + SQL Fixes | DevAutoTools">
+  <meta name="twitter:description" content="Audit PostgreSQL and Supabase Row Level Security for SECURITY DEFINER, view bypasses, anon grants, and missing WITH CHECK clauses with auto-generated SQL fixes.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "PostgreSQL RLS Bypass & Hardening Checklist",
+      "description": "Audit PostgreSQL and Supabase Row Level Security for SECURITY DEFINER, view bypasses, anon grants, and missing WITH CHECK clauses with auto-generated SQL fixes.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://pabloian92.github.io/dev-automation-tools-hub/tools/postgres-rls-bypass-checklist/",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can a PostgreSQL View silently bypass Row Level Security?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prior to explicitly setting `WITH (security_invoker = true)` (PostgreSQL 15+), views execute with the permissions of the view creator (often `postgres`), completely bypassing the caller's RLS policies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why must SECURITY DEFINER functions set search_path = ''?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Without a locked `search_path`, an attacker who can create objects in a writable schema may shadow operators or tables invoked inside the privileged function, achieving privilege escalation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ENABLE ROW LEVEL SECURITY apply to the table owner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By default, table owners bypass RLS unless you also run `ALTER TABLE ... FORCE ROW LEVEL SECURITY;` (note that superusers and `BYPASSRLS` roles still bypass RLS)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body style="--cluster-accent: #10b981">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>DevAutoTools</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="../../">All 24 Tools</a>
+      <a href="../../#cluster-webhooks">Webhooks</a>
+      <a href="../../#cluster-supabase">Supabase RLS</a>
+      <a href="../../#cluster-ai-mcp">AI &amp; MCP</a>
+      <a href="../../#cluster-mikrotik">MikroTik</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="csp-pill" title="Strict CSP connect-src none — all calculations run locally in your browser">0-Network CSP</span>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Directory Hub</a>
+    <span aria-hidden="true">/</span>
+    <a href="../../#cluster-supabase">Supabase RLS</a>
+    <span aria-hidden="true">/</span>
+    <span>PostgreSQL RLS Bypass &amp; Hardening Checklist</span>
+  </nav>
+
+  <section class="tool-hero">
+    <span class="cluster-tag">Supabase RLS &middot; Audit Scorer</span>
+    <h1>PostgreSQL RLS Bypass &amp; Hardening Checklist</h1>
+    <p>Interactive 10-point RLS security audit that scores your posture and generates targeted SQL remediation scripts.</p>
+  </section>
+
+  <section class="workbench" data-tool-widget="postgres-rls-bypass-checklist" aria-label="PostgreSQL RLS Bypass &amp; Hardening Checklist interactive tool">
+    <noscript>
+      <div class="status-banner status-warn">Enable JavaScript to run this interactive client-side tool. Zero network requests are made (CSP connect-src 'none').</div>
+    </noscript>
+  </section>
+
+  <div class="note-box">
+    <strong>Operational Note:</strong> Check off every control verified in your production database. Unchecked items automatically compile into a prioritized SQL remediation script you can review and apply.
+  </div>
+
+  <aside class="cta-banner" style="--cluster-accent: #10b981" aria-label="Supabase RLS Production Solutions">
+  <div class="cta-copy-wrap">
+    <div class="cta-kicker">Supabase RLS — Production Toolkit</div>
+    <h2>Lock down Supabase RLS across every table and bucket</h2>
+    <p>Ship battle-tested RLS migration packs with automated CI verification, or scan live PostgREST schemas via MCP.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="cta-btn cta-btn-primary" href="https://pablian.gumroad.com/l/scdaox" target="_blank" rel="noopener noreferrer">Get Supabase RLS Pro ($49)</a>
+    <a class="cta-btn" href="https://apify.com/pabloian92/mcp-supabase-rls-auditor" target="_blank" rel="noopener noreferrer">Run Supabase RLS Auditor on Apify</a>
+  </div>
+</aside>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="section-heading">Technical FAQ</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+  <h3>How can a PostgreSQL View silently bypass Row Level Security?</h3>
+  <p>Prior to explicitly setting `WITH (security_invoker = true)` (PostgreSQL 15+), views execute with the permissions of the view creator (often `postgres`), completely bypassing the caller&#x27;s RLS policies.</p>
+</article>
+<article class="faq-item">
+  <h3>Why must SECURITY DEFINER functions set search_path = &#x27;&#x27;?</h3>
+  <p>Without a locked `search_path`, an attacker who can create objects in a writable schema may shadow operators or tables invoked inside the privileged function, achieving privilege escalation.</p>
+</article>
+<article class="faq-item">
+  <h3>Does ENABLE ROW LEVEL SECURITY apply to the table owner?</h3>
+  <p>By default, table owners bypass RLS unless you also run `ALTER TABLE ... FORCE ROW LEVEL SECURITY;` (note that superusers and `BYPASSRLS` roles still bypass RLS).</p>
+</article>
+    </div>
+  </section>
+
+  <section class="related-section" aria-labelledby="related-heading">
+    <div class="cluster-header">
+      <h2 id="related-heading" class="section-heading" style="margin:0">Related Engineering Tools</h2>
+      <a class="btn" href="../../">&lt;- Back to All 24 Tools</a>
+    </div>
+    <div class="related-grid">
+      <a class="tool-card" href="../supabase-anon-exposure-estimator/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">Risk Model</span></div>
+    <h3>Supabase Anon Exposure &amp; Blast-Radius Estimator</h3>
+    <p>Quantify PostgREST anon key blast radius, policy coverage ratio, and generate immediate lockdown discovery SQL.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../supabase-multitenant-org-rls-generator/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">SQL Generator</span></div>
+    <h3>Supabase Multi-Tenant Org RLS Generator</h3>
+    <p>Generate production ENABLE ROW LEVEL SECURITY + org_id membership USING/WITH CHECK SQL with covering indexes.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../supabase-jwt-claim-rls-builder/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">RBAC / Claims</span></div>
+    <h3>Supabase JWT Claim RLS Builder</h3>
+    <p>Generate secure app_metadata and custom JWT claim RLS SQL while flagging insecure user_metadata patterns.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a><a class="tool-card" href="../supabase-storage-bucket-rls-generator/" style="--cluster-accent: #10b981">
+  <div>
+    <div class="tool-card-top"><span class="tool-badge">storage.objects</span></div>
+    <h3>Supabase Storage Bucket RLS Generator</h3>
+    <p>Create folder-scoped storage.objects RLS SQL policies for private user uploads, org folders, or public assets.</p>
+  </div>
+  <div class="tool-card-foot"><span>Open Tool</span><span aria-hidden="true">-&gt;</span></div>
+</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>DevOps &amp; Automation Micro-Tools &middot; 100% client-side execution (CSP <code>connect-src 'none'</code>). Secrets never leave your browser.</div>
+    <div class="footer-links">
+      <a href="../../">Directory Hub</a>
+      <a href="../../sitemap.xml">Sitemap</a>
+      <a href="https://github.com/PabloIan92/dev-automation-tools-hub" target="_blank" rel="noopener noreferrer">Source Repo</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/tools-runtime.js" defer></script>
+</body>
+</html>
